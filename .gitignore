@@ -7,12 +7,7 @@
 .Rproj.user/
 *.Rproj
 
-# Planning outputs & logs (regenerated from the plan — keep folders, ignore contents)
-project_management/figures/*
-!project_management/figures/.gitkeep
-project_management/logs/*
-!project_management/logs/.gitkeep
-*.html
+# Planning outputs & logs are tracked (whole project_management/ folder synced).
 
 # LaTeX build artifacts (the .tex source and final .pdf are tracked)
 *.aux

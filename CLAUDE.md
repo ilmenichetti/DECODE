@@ -56,5 +56,7 @@ plan stays plain-text, git-versioned, and collaboratively editable with Claude.
 - Routines and analysis in **R**, not Python.
 - IDs in the plan are stable — never reuse or renumber.
 - YAML gotcha: never use `on:` as a key (parsed as boolean). Use `pred:` / `wp:`.
-- Commit/push only when the user asks. `.DS_Store`, `figures/`, `logs/` are gitignored.
+- Commit/push only when the user asks. The whole `project_management/` folder is
+  tracked, including rendered `figures/` and run `logs/` (re-render before committing
+  so tracked figures stay current; logs accumulate with timestamped names).
 - Keep `context/decode-management-approach.md` current with status + open questions.

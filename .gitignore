@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Outputs (regenerated from plan/ — keep out of git unless deliverable)
+output/
+*.html

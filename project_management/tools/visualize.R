@@ -107,9 +107,14 @@ make_gantt <- function(p, file = file.path(FIG, "gantt.png")) {
          x = NULL, y = NULL) +
     theme_minimal(base_size = 11) +
     theme(panel.grid.major.y = element_blank(),
-          legend.position = "bottom")
+          legend.position = "bottom",
+          axis.text.y = element_text(size = 8, lineheight = 0.9),
+          plot.background  = element_rect(fill = "white", color = NA),
+          panel.background = element_rect(fill = "white", color = NA))
 
-  ggsave(file, g, width = 12, height = 7, dpi = 150)
+  # scale height with task count so wrapped row labels don't overlap
+  h <- max(7, 0.5 * n + 2)
+  ggsave(file, g, width = 12, height = h, dpi = 150, bg = "white")
   log_msg("wrote %s", file)
 }
 
@@ -145,15 +150,17 @@ make_wbs <- function(p, file = file.path(FIG, "wbs.png")) {
     }
   }
 
+  # Left-to-right so the many leaf WPs stack vertically (tall + narrow) instead
+  # of spreading into a very wide horizontal row.
   dot <- paste0(
     'digraph WBS {\n',
-    'graph [rankdir=TB, nodesep=0.25, ranksep=0.7, fontname="Helvetica"];\n',
+    'graph [rankdir=LR, nodesep=0.12, ranksep=0.55, fontname="Helvetica"];\n',
     'node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10];\n',
     'edge [arrowhead=none, color="grey50"];\n',
     nodes, edges, '}\n')
 
   svg <- DiagrammeRsvg::export_svg(DiagrammeR::grViz(dot))
-  rsvg::rsvg_png(charToRaw(svg), file, width = 2400)
+  rsvg::rsvg_png(charToRaw(svg), file, width = 1500)
   log_msg("wrote %s", file)
 }
 
@@ -181,9 +188,11 @@ make_roadmap <- function(p, file = file.path(FIG, "milestones.png")) {
     theme_minimal(base_size = 11) +
     theme(axis.text.y = element_blank(), axis.title.y = element_blank(),
           panel.grid = element_blank(), legend.position = "bottom",
-          axis.line.x = element_line(color = "grey40"))
+          axis.line.x = element_line(color = "grey40"),
+          plot.background  = element_rect(fill = "white", color = NA),
+          panel.background = element_rect(fill = "white", color = NA))
 
-  ggsave(file, g, width = 12, height = 5, dpi = 150)
+  ggsave(file, g, width = 12, height = 5, dpi = 150, bg = "white")
   log_msg("wrote %s", file)
 }
 
@@ -218,9 +227,11 @@ make_risk <- function(p, file = file.path(FIG, "risk_matrix.png")) {
     coord_equal() +
     theme_minimal(base_size = 11) +
     theme(panel.grid = element_blank(),
-          plot.caption = element_text(hjust = 0, size = 7))
+          plot.caption = element_text(hjust = 0, size = 7),
+          plot.background  = element_rect(fill = "white", color = NA),
+          panel.background = element_rect(fill = "white", color = NA))
 
-  ggsave(file, g, width = 9, height = 7.5, dpi = 150)
+  ggsave(file, g, width = 9, height = 7.5, dpi = 150, bg = "white")
   log_msg("wrote %s", file)
 }
 

@@ -11,7 +11,9 @@
 #  - `progress` is percent complete 0-100 (for tracking; defaults to 0).
 #  - `status`: planned | active | done | blocked | at-risk.
 #  - Dependencies use PMI relation types: FS (finish-to-start, default),
-#    SS, FF, SF, with optional `lag` in days (negative = lead).
+#    SS, FF, SF, with optional `lag` in days (negative = lead). A dependency
+#    names its predecessor with `pred:` (NOT `on:` — YAML reads `on` as a bool).
+#  - Milestones attach to their producing work package with `wp:`.
 #  - Anything marked `deliverable: true` is also a contractual output.
 # =============================================================================
 
@@ -81,7 +83,7 @@ wbs:
     work_packages:
       - {id: wp1.1, name: "Implement Q model core (temperature, texture, moisture scaling)", start: 2026-09-01, finish: 2027-02-28, lead: maisa, weight: 3}
       - {id: wp1.2, name: "Develop microbial-effects framework", start: 2026-11-01, finish: 2027-04-30, lead: maisa, weight: 2}
-      - {id: wp1.3, name: "Scalable implementation (daily/annual time steps)", start: 2027-02-01, finish: 2027-05-31, lead: maisa, weight: 2, dependencies: [{on: wp1.1, type: FS}]}
+      - {id: wp1.3, name: "Scalable implementation (daily/annual time steps)", start: 2027-02-01, finish: 2027-05-31, lead: maisa, weight: 2, dependencies: [{pred: wp1.1, type: FS}]}
       - {id: wp1.4, name: "Bayesian calibration infrastructure on CSC", start: 2027-01-01, finish: 2027-06-30, lead: phd, weight: 2}
 
   - id: p2.1
@@ -90,9 +92,9 @@ wbs:
     finish: 2028-03-31            # M10-19
     work_packages:
       - {id: wp2.1.1, name: "Prepare & QC LTBF data (5 sites)", start: 2027-06-01, finish: 2027-08-31, lead: phd, weight: 1}
-      - {id: wp2.1.2, name: "Calibrate Q model on LTBF (quality-dependent T sensitivity)", start: 2027-08-01, finish: 2028-01-31, lead: phd, weight: 3, dependencies: [{on: wp1.3, type: FS}, {on: wp1.4, type: FS}, {on: wp2.1.1, type: FS}]}
-      - {id: wp2.1.3, name: "Derive LTBF posteriors (priors for Phase 2.2)", start: 2028-01-01, finish: 2028-03-31, lead: phd, weight: 1, dependencies: [{on: wp2.1.2, type: FS}]}
-      - {id: wp2.1.4, name: "Publication 1 (quality-dependent decomposition kinetics)", start: 2028-01-01, finish: 2028-03-31, lead: lorenzo, weight: 1, dependencies: [{on: wp2.1.2, type: SS, lag: 30}]}
+      - {id: wp2.1.2, name: "Calibrate Q model on LTBF (quality-dependent T sensitivity)", start: 2027-08-01, finish: 2028-01-31, lead: phd, weight: 3, dependencies: [{pred: wp1.3, type: FS}, {pred: wp1.4, type: FS}, {pred: wp2.1.1, type: FS}]}
+      - {id: wp2.1.3, name: "Derive LTBF posteriors (priors for Phase 2.2)", start: 2028-01-01, finish: 2028-03-31, lead: phd, weight: 1, dependencies: [{pred: wp2.1.2, type: FS}]}
+      - {id: wp2.1.4, name: "Publication 1 (quality-dependent decomposition kinetics)", start: 2028-01-01, finish: 2028-03-31, lead: lorenzo, weight: 1, dependencies: [{pred: wp2.1.2, type: SS, lag: 30}]}
 
   - id: p2.2
     name: "Phase 2.2 — Hierarchical Calibration & Model Comparison"
@@ -100,33 +102,33 @@ wbs:
     finish: 2029-08-31            # M19-36
     work_packages:
       - {id: wp2.2.1, name: "Prepare Holisoils + LUCAS datasets", start: 2028-03-01, finish: 2028-06-30, lead: phd, weight: 1}
-      - {id: wp2.2.2, name: "Model A — mechanistic microbial-driven E0(q,M)", start: 2028-06-01, finish: 2029-02-28, lead: phd, weight: 3, dependencies: [{on: wp2.1.3, type: FS}, {on: wp2.2.1, type: FS}]}
-      - {id: wp2.2.3, name: "Model B — biome-stratified (upscaling-ready)", start: 2028-09-01, finish: 2029-04-30, lead: phd, weight: 3, dependencies: [{on: wp2.2.2, type: SS, lag: 90}]}
-      - {id: wp2.2.4, name: "Model comparison (LOO-CV / WAIC), stratification choice", start: 2029-03-01, finish: 2029-06-30, lead: maisa, weight: 2, dependencies: [{on: wp2.2.2, type: FS}, {on: wp2.2.3, type: FS}]}
-      - {id: wp2.2.5, name: "Refine against Swedish & Finnish NFI", start: 2029-04-01, finish: 2029-08-31, lead: phd, weight: 1, dependencies: [{on: wp2.2.4, type: SS, lag: 30}]}
-      - {id: wp2.2.6, name: "Publications 2 & 3 (microbial controls; bridging-scales)", start: 2029-04-01, finish: 2029-08-31, lead: lorenzo, weight: 1, dependencies: [{on: wp2.2.4, type: SS}]}
+      - {id: wp2.2.2, name: "Model A — mechanistic microbial-driven E0(q,M)", start: 2028-06-01, finish: 2029-02-28, lead: phd, weight: 3, dependencies: [{pred: wp2.1.3, type: FS}, {pred: wp2.2.1, type: FS}]}
+      - {id: wp2.2.3, name: "Model B — biome-stratified (upscaling-ready)", start: 2028-09-01, finish: 2029-04-30, lead: phd, weight: 3, dependencies: [{pred: wp2.2.2, type: SS, lag: 90}]}
+      - {id: wp2.2.4, name: "Model comparison (LOO-CV / WAIC), stratification choice", start: 2029-03-01, finish: 2029-06-30, lead: maisa, weight: 2, dependencies: [{pred: wp2.2.2, type: FS}, {pred: wp2.2.3, type: FS}]}
+      - {id: wp2.2.5, name: "Refine against Swedish & Finnish NFI", start: 2029-04-01, finish: 2029-08-31, lead: phd, weight: 1, dependencies: [{pred: wp2.2.4, type: SS, lag: 30}]}
+      - {id: wp2.2.6, name: "Publications 2 & 3 (microbial controls; bridging-scales)", start: 2029-04-01, finish: 2029-08-31, lead: lorenzo, weight: 1, dependencies: [{pred: wp2.2.4, type: SS}]}
 
   - id: p3
     name: "Phase 3 — Continental Upscaling & Vulnerability Mapping"
     start: 2029-08-01
     finish: 2030-08-31            # M36-48
     work_packages:
-      - {id: wp3.1, name: "Ingest EU C-input maps + climate scenarios (+2C)", start: 2029-08-01, finish: 2029-11-30, lead: phd, weight: 1, dependencies: [{on: wp2.2.5, type: FS}]}
-      - {id: wp3.2, name: "Continental upscaling (clustering + Bayesian recalibration)", start: 2029-10-01, finish: 2030-04-30, lead: phd, weight: 3, dependencies: [{on: wp3.1, type: SS, lag: 60}]}
-      - {id: wp3.3, name: "Generate probabilistic vulnerability maps (100 m + uncertainty)", start: 2030-03-01, finish: 2030-06-30, lead: phd, weight: 2, dependencies: [{on: wp3.2, type: FS}]}
-      - {id: wp3.4, name: "JRC / ESDAC policy integration package (UNFCCC LULUCF)", start: 2030-05-01, finish: 2030-08-31, lead: lorenzo, weight: 1, dependencies: [{on: wp3.3, type: FS}]}
-      - {id: wp3.5, name: "Publication 4 + PhD thesis synthesis", start: 2030-04-01, finish: 2030-08-31, lead: phd, weight: 2, dependencies: [{on: wp3.3, type: SS}]}
+      - {id: wp3.1, name: "Ingest EU C-input maps + climate scenarios (+2C)", start: 2029-08-01, finish: 2029-11-30, lead: phd, weight: 1, dependencies: [{pred: wp2.2.5, type: FS}]}
+      - {id: wp3.2, name: "Continental upscaling (clustering + Bayesian recalibration)", start: 2029-10-01, finish: 2030-04-30, lead: phd, weight: 3, dependencies: [{pred: wp3.1, type: SS, lag: 60}]}
+      - {id: wp3.3, name: "Generate probabilistic vulnerability maps (100 m + uncertainty)", start: 2030-03-01, finish: 2030-06-30, lead: phd, weight: 2, dependencies: [{pred: wp3.2, type: FS}]}
+      - {id: wp3.4, name: "JRC / ESDAC policy integration package (UNFCCC LULUCF)", start: 2030-05-01, finish: 2030-08-31, lead: lorenzo, weight: 1, dependencies: [{pred: wp3.3, type: FS}]}
+      - {id: wp3.5, name: "Publication 4 + PhD thesis synthesis", start: 2030-04-01, finish: 2030-08-31, lead: phd, weight: 2, dependencies: [{pred: wp3.3, type: SS}]}
 
 # ---- 5. MILESTONES (zero-duration checkpoints; deliverables flagged) --------
 milestones:
-  - {id: m-d1,  name: "D1: Functional model implementation + documented code", date: 2027-06-30, deliverable: true, on: wp1.4}
-  - {id: m-d2,  name: "D2: LTBF posteriors + recalibrated model", date: 2028-03-31, deliverable: true, on: wp2.1.3}
-  - {id: m-pub1,name: "Publication 1 submitted", date: 2028-03-31, deliverable: true, on: wp2.1.4}
-  - {id: m-d3,  name: "D3: Models A & B + comparative analysis", date: 2029-06-30, deliverable: true, on: wp2.2.4}
-  - {id: m-pub23,name: "Publications 2 & 3 submitted", date: 2029-08-31, deliverable: true, on: wp2.2.6}
-  - {id: m-d4,  name: "D4: EU SOC vulnerability map (100 m)", date: 2030-06-30, deliverable: true, on: wp3.3}
-  - {id: m-d5,  name: "D5: JRC/ESDAC policy integration package", date: 2030-08-31, deliverable: true, on: wp3.4}
-  - {id: m-thesis, name: "PhD thesis + Publication 4", date: 2030-08-31, deliverable: true, on: wp3.5}
+  - {id: m-d1,  name: "D1: Functional model implementation + documented code", date: 2027-06-30, deliverable: true, wp: wp1.4}
+  - {id: m-d2,  name: "D2: LTBF posteriors + recalibrated model", date: 2028-03-31, deliverable: true, wp: wp2.1.3}
+  - {id: m-pub1,name: "Publication 1 submitted", date: 2028-03-31, deliverable: true, wp: wp2.1.4}
+  - {id: m-d3,  name: "D3: Models A & B + comparative analysis", date: 2029-06-30, deliverable: true, wp: wp2.2.4}
+  - {id: m-pub23,name: "Publications 2 & 3 submitted", date: 2029-08-31, deliverable: true, wp: wp2.2.6}
+  - {id: m-d4,  name: "D4: EU SOC vulnerability map (100 m)", date: 2030-06-30, deliverable: true, wp: wp3.3}
+  - {id: m-d5,  name: "D5: JRC/ESDAC policy integration package", date: 2030-08-31, deliverable: true, wp: wp3.4}
+  - {id: m-thesis, name: "PhD thesis + Publication 4", date: 2030-08-31, deliverable: true, wp: wp3.5}
 
 # ---- 6. KEY EVENTS (mobility, conferences — for the calendar/Gantt) ---------
 events:

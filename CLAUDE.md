@@ -18,21 +18,38 @@ a session, read the files under `context/`:
 
 The Claude memory-store `MEMORY.md` is only a pointer back here. **`context/` is the source of truth** — keep it updated when project facts or decisions change.
 
+## Repository layout
+
+Planning and the future research/data-analysis code are kept strictly separate:
+
+- `project_management/` — **all** PMI planning lives here (plans, tools, outputs, logs):
+  - `plan/decode.yaml` — the plan source (single annotated YAML; comments are the schema)
+  - `tools/` — R routines (`plan_io.R` loader; `visualize.R`; later validators/EVM)
+  - `figures/` — rendered visualizations (gitignored; regenerated)
+  - `logs/` — run logs (gitignored; regenerated)
+- `context/` — general project knowledge (source of truth; see above)
+- `Project_documentation/` — the grant application
+- Research / data-analysis code will live in its **own** top-level folder (e.g.
+  `analysis/`), NOT inside `project_management/`.
+
 ## What we are building
 
 A lightweight, PMI-aligned project-management toolkit — chosen over MS Project so the
 plan stays plain-text, git-versioned, and collaboratively editable with Claude.
 
-- **Plan**: `plan/decode.yaml` — single annotated YAML; its comments are the schema spec.
-  Sections: charter, resources, budget, wbs (phases → work packages, PMI FS/SS/FF/SF
-  dependencies + lag), milestones (deliverables flagged), events (mobility), risks.
-- **Routines** (to be written, in **R** — user preference): validate, gantt, milestone
-  status, EVM (PV/EV/AC, CPI/SPI); optionally critical-path + resource over-allocation.
+- **Plan** `project_management/plan/decode.yaml`: charter, resources, budget, wbs
+  (phases → work packages, PMI FS/SS/FF/SF dependencies + lag via `pred:`), milestones
+  (deliverables flagged, attached via `wp:`), events (mobility), risks.
+- **Tools** (R): `visualize.R` renders Gantt, WBS tree, milestone roadmap, risk matrix.
+  Run: `Rscript project_management/tools/visualize.R` (self-locating; runs from anywhere).
+  To write: validators (dependency cycles, date consistency, milestone coverage), EVM
+  (PV/EV/AC, CPI/SPI); optionally critical-path + resource over-allocation.
 
 ## Conventions
 
 - All dates ISO `YYYY-MM-DD`. Project Month 1 = 2026-09.
 - Routines and analysis in **R**, not Python.
-- IDs in `plan/decode.yaml` are stable — never reuse or renumber.
-- Commit/push only when the user asks. `.DS_Store` is gitignored.
+- IDs in the plan are stable — never reuse or renumber.
+- YAML gotcha: never use `on:` as a key (parsed as boolean). Use `pred:` / `wp:`.
+- Commit/push only when the user asks. `.DS_Store`, `figures/`, `logs/` are gitignored.
 - Keep `context/decode-management-approach.md` current with status + open questions.

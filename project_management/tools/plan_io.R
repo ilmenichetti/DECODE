@@ -96,3 +96,14 @@ plan_risks <- function(p) {
     response    = r$response,
     stringsAsFactors = FALSE)))
 }
+
+# --- Resources (people) ------------------------------------------------------
+plan_resources <- function(p) {
+  do.call(rbind, lapply(p$resources, function(r) data.frame(
+    id           = r$id,
+    name         = r$name %||% NA_character_,
+    role         = r$role %||% NA_character_,
+    org          = r$org  %||% NA_character_,
+    capacity_fte = r$capacity_fte %||% NA_real_,
+    stringsAsFactors = FALSE)))
+}

@@ -13,3 +13,11 @@ project_management/figures/*
 project_management/logs/*
 !project_management/logs/.gitkeep
 *.html
+
+# LaTeX build artifacts (the .tex source and final .pdf are tracked)
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.out

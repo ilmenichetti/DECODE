@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{decode}{HTML}{37474F}
+\titleformat{\section}{\large\bfseries\color{decode}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.4em}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\pagestyle{empty}
+
+\newcommand{\kv}[2]{\textbf{#1:} #2}
+
+\begin{document}
+
+{\Large\bfseries\color{decode} DECODE --- Project Scope Statement}\\[0.2em]
+{\small Decoding Ecosystem Carbon and Organic Matter Dynamics as an Ecosystem property}\\[0.6em]
+{\footnotesize
+\kv{Funder}{Research Council of Finland (Academy Project 2026)} \quad
+\kv{Application}{374952}\\
+\kv{PI}{Lorenzo Menichetti (LUKE)} \quad
+\kv{Period}{2026-09-01 -- 2030-08-31 (48 months)} \quad
+\kv{Budget}{\texteuro761{,}000 (RCF \texteuro532{,}700)}\\
+\kv{Version}{Draft, \today}
+}
+
+\hrule
+
+\section{Background and Problem}
+Earth System Models---the basis for IPCC climate projections---treat the
+temperature sensitivity of soil organic carbon (SOC) decomposition as a
+constant. Decades of evidence show it is not: sensitivity depends on organic
+matter \emph{quality} and on the \emph{microbial community}, both of which
+change with climate and land use. Models calibrated under current conditions
+therefore cannot reliably predict future SOC dynamics, undermining EU climate
+mitigation strategies that rely on accurate soil carbon predictions. DECODE
+addresses this blind spot by quantifying how temperature sensitivity varies
+with substrate quality and microbial composition, from field sites to
+continental EU predictions, with full Bayesian uncertainty.
+
+\section{Project Objectives}
+\begin{enumerate}[label=\textbf{O\arabic*.}]
+  \item Isolate the coupling between organic matter quality and decomposition
+        temperature sensitivity using the long-term bare fallow (LTBF) network.
+  \item Integrate microbial ecology into decomposition kinetics using the
+        Holisoils and LUCAS datasets, validated against Swedish and Finnish
+        national forest inventories.
+  \item Deliver operational SOC vulnerability predictions by upscaling to the
+        European scale, refined via Bayesian recalibration on ICP Forests and
+        LUCAS data.
+\end{enumerate}
+
+\section{Approach (in brief)}
+DECODE uses the continuous-quality (Q) model framework---thermodynamically
+grounded and parsimonious---together with \emph{sequential Bayesian
+calibration}, in which the posterior distributions from each phase become the
+priors for the next. Work proceeds in four overlapping phases: model
+development; LTBF calibration; hierarchical microbial/biome calibration with
+model comparison; and continental upscaling to a vulnerability map.
+Computation runs on CSC (Puhti / Allas).
+
+\section{Major Deliverables}
+\begin{itemize}
+  \item[D1] Functional Q-model implementation with documented code and
+            parameter framework.
+  \item[D2] Recalibrated quality-dependent temperature-sensitivity model and
+            LTBF posterior distributions.
+  \item[D3] Mechanistic microbial-driven model (Model A) and biome-stratified
+            model (Model B), with comparative analysis.
+  \item[D4] EU-scale probabilistic SOC vulnerability map at 100\,m resolution
+            under $+2^{\circ}$C warming, with pixel-level uncertainty.
+  \item[D5] Policy integration package for the JRC European Soil Data Centre
+            (ESDAC), suitable for UNFCCC LULUCF reporting.
+  \item[] Four peer-reviewed publications and a doctoral thesis.
+\end{itemize}
+
+\section{Scope Boundaries}
+\textbf{In scope:} model development and Bayesian calibration; reuse of
+existing, secured datasets (LTBF, Holisoils, ICP Forests, LUCAS, Swedish and
+Finnish NFI); continental upscaling and uncertainty quantification; doctoral
+training; dissemination and policy integration.
+
+\textbf{Out of scope:} new field sampling, laboratory incubations, or primary
+data collection; non-forest land uses except where present in shared datasets;
+operational maintenance of delivered products beyond the funding period
+(handed over to JRC/ESDAC).
+
+\section{Key Assumptions}
+\begin{itemize}
+  \item Holisoils data are released as scheduled (end 2026) and accessible to
+        the project (LUKE is the coordinating institution).
+  \item A suitable PhD candidate is recruited within the first months
+        (contingency: hire a postdoc).
+  \item CSC computing capacity is sufficient for continental-scale Bayesian
+        calibration.
+  \item The NextGenC carbon-input product is available for Phase 3 (fallback:
+        MODIS NPP / ESDAC lower-resolution maps).
+\end{itemize}
+
+\section{Constraints}
+\begin{itemize}
+  \item \textbf{Schedule:} fixed 48-month funding window (2026-09 to 2030-08).
+  \item \textbf{Budget:} \texteuro761{,}000 total; salary-dominated, with the
+        PI at 15\% and a single full-time doctoral researcher.
+  \item \textbf{Data:} access governed by agreements (LTBF authorized; LTBF
+        isotopes and Swedish NFI restricted/fee-based).
+  \item \textbf{Methodological coherence:} the sequential Bayesian design
+        requires each phase's outputs to feed the next.
+\end{itemize}
+
+\section{Success Criteria}
+The project succeeds if it delivers a validated, uncertainty-quantified EU SOC
+vulnerability map and an operational JRC/ESDAC integration package, supported by
+peer-reviewed publications demonstrating that temperature sensitivity varies
+predictably with quality and microbial composition---and trains an early-career
+researcher bridging ecological theory, statistics, and computation. Negative
+results that quantify where ecological complexity does \emph{not} matter for
+carbon predictions also constitute a valid scientific outcome.
+
+\end{document}

@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{decode}{HTML}{37474F}
+\definecolor{csc}{HTML}{1565C0}
+\definecolor{fair}{HTML}{2E7D32}
+\definecolor{code}{HTML}{E65100}
+\titleformat{\section}{\large\bfseries\color{decode}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.4em}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\newcommand{\kv}[2]{\textbf{#1:} #2}
+
+\begin{document}
+
+{\Large\bfseries\color{decode} DECODE --- Data \& Computing Infrastructure}\\[0.2em]
+{\small Internal operational guide: tools, what they are for, and the end-to-end workflow}\\[0.6em]
+{\footnotesize
+\kv{Project}{DECODE (RCF Academy Project 374952)} \quad
+\kv{Host}{LUKE} \quad
+\kv{Version}{\today\ --- internal, not a deliverable}
+}
+
+\hrule
+
+\section{In a nutshell}
+DECODE runs on \textbf{two free national ecosystems} plus the usual code tools:
+\textbf{CSC} for computing and working storage, and \textbf{Fairdata.fi} for
+curating, publishing and preserving the \emph{datasets} we produce. \textbf{Code}
+takes a separate route (Git/GitHub $\to$ Zenodo). All CSC and Fairdata services
+are free for LUKE. The basic operational rule of thumb:
+
+\begin{itemize}
+  \item \textbf{Roihu} --- where computation runs (CSC supercomputer; scratch/working disk).
+  \item \textbf{Allas} --- our day-to-day working data store (CSC object storage).
+  \item \textbf{IDA} --- where finished datasets are \emph{frozen} (immutable, get identifiers); the archive shelf.
+  \item \textbf{Qvain} --- where we \emph{describe} a frozen dataset and publish its record (mints a DOI).
+  \item \textbf{Etsin} --- the public \emph{catalogue} where the dataset becomes findable.
+  \item \textbf{PAS/DPS} --- \emph{long-term preservation} (decades--century) for data worth keeping permanently.
+  \item \textbf{Git/GitHub} --- version control and home for the model code.
+  \item \textbf{Zenodo} --- archives a code release and gives it a citable DOI (via the GitHub hook).
+\end{itemize}
+
+Mental model: \textbf{Roihu/Allas = working drives}; \textbf{IDA = curated archive
+shelf}; \textbf{Qvain/Etsin = describe \& put on the public catalogue};
+\textbf{PAS/DPS = the vault}. Code lives in its own lane (GitHub/Zenodo).
+
+\section{Summary table}
+\renewcommand{\arraystretch}{1.3}
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\bfseries}p{1.9cm}p{2.2cm}p{4.2cm}p{4.6cm}@{}}
+\toprule
+System & Provider & What it is & We use it to\dots \\
+\midrule
+\textcolor{csc}{Roihu}   & CSC        & Supercomputer + scratch/local disk           & Run model calibration and upscaling; transient compute storage. \\
+\textcolor{csc}{Allas}   & CSC        & Object storage (working)                     & Hold working datasets, inputs and intermediate outputs during the project. \\
+\textcolor{fair}{IDA}    & Fairdata / CSC & Research-data storage with freeze + PIDs & Freeze final dataset versions (immutable, citable-ready). \\
+\textcolor{fair}{Qvain}  & Fairdata / CSC & Metadata description \& publishing tool  & Create the dataset record (title, authors, licence, links) and publish $\to$ DOI. \\
+\textcolor{fair}{Etsin}  & Fairdata / CSC & Public dataset catalogue                 & Make the dataset findable/discoverable by anyone. \\
+\textcolor{fair}{PAS/DPS}& Fairdata / CSC & Long-term digital preservation           & Preserve the outputs we must keep for decades. \\
+\textcolor{code}{GitHub} & GitHub     & Git hosting / version control                & Develop, version and share the model code. \\
+\textcolor{code}{Zenodo} & CERN       & General repository (DOI)                      & Archive a tagged code release and mint a DOI to cite. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\footnotesize \textbf{Umbrella:} IDA, Qvain, Etsin and PAS/DPS are all parts of
+\textbf{Fairdata.fi} --- the Finnish national research-data infrastructure
+(Ministry of Education and Culture, operated by CSC). Roihu and Allas are CSC's
+computing environment. Both are free to Finnish research organisations.}
+
+\section{Each system, briefly}
+
+\textbf{\textcolor{csc}{Roihu}} --- CSC's supercomputer (successor to Puhti) where
+the heavy Bayesian calibration and continental upscaling actually run; its
+local/scratch disk is fast working space, not for keeping results.
+
+\textbf{\textcolor{csc}{Allas}} --- CSC's object-storage service, accessed via
+a-tools/rclone. This is our general working store throughout the project for
+inputs, intermediates and outputs before they are finalised.
+
+\textbf{\textcolor{fair}{IDA}} --- Fairdata storage service. Data is organised in a
+mutable \emph{staging} area, then \emph{frozen}; frozen files become immutable and
+receive persistent identifiers. This is the step that turns ``a folder of results''
+into a stable, citable dataset version.
+
+\textbf{\textcolor{fair}{Qvain}} --- the Fairdata tool to \emph{describe} a dataset:
+you fill in a metadata record (title, creators, keywords, coverage, licence
+[CC BY 4.0], related publication) pointing at the frozen IDA files, then publish.
+Publishing mints a \textbf{DOI} and pushes the record to Etsin. Qvain stores no
+data itself.
+
+\textbf{\textcolor{fair}{Etsin}} --- the public Fairdata \emph{catalogue} where
+published records are searchable. This is where external users discover the
+dataset and reach its DOI/landing page.
+
+\textbf{\textcolor{fair}{PAS/DPS}} --- the national long-term \emph{digital
+preservation} service (decades to century), free for LUKE under the Ministry
+agreement. Final outputs we must retain are migrated here (planned around Year~3).
+
+\textbf{\textcolor{code}{GitHub}} --- where the model code is developed and
+version-controlled, with tagged releases.
+
+\textbf{\textcolor{code}{Zenodo}} --- CERN's repository; its GitHub integration
+auto-archives a tagged release and issues a citable DOI for the software --- the
+code counterpart to the Qvain/Etsin route used for data.
+
+\section{The workflow}
+Two lanes run in parallel and both end in a citable DOI used in publications:
+\textbf{data} goes through the CSC$\to$Fairdata chain; \textbf{code} goes through
+GitHub$\to$Zenodo.
+
+\vspace{0.6em}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  box/.style={draw, rounded corners, align=center, minimum height=11mm,
+              text width=20mm, inner sep=2pt},
+  cscb/.style={box, draw=csc, fill=csc!8},
+  fairb/.style={box, draw=fair, fill=fair!8},
+  codeb/.style={box, draw=code, fill=code!10},
+  doi/.style={box, draw=decode, fill=gray!12, text width=24mm},
+  lab/.style={midway, above, font=\scriptsize\itshape, text=decode},
+  arr/.style={->, thick, decode}
+]
+
+% --- data lane ---
+\node[cscb]  (roihu) {\textbf{Roihu}\\compute};
+\node[cscb,  right=8mm of roihu]  (allas) {\textbf{Allas}\\working data};
+\node[fairb, right=8mm of allas]  (ida)   {\textbf{IDA}\\freeze (PID)};
+\node[fairb, right=8mm of ida]    (qvain) {\textbf{Qvain}\\describe};
+\node[fairb, right=8mm of qvain]  (etsin) {\textbf{Etsin}\\catalogue};
+\node[fairb, right=8mm of etsin]  (pas)   {\textbf{PAS/DPS}\\preserve};
+
+\draw[arr] (roihu) -- (allas) node[lab]{run};
+\draw[arr] (allas) -- (ida)   node[lab]{finalise};
+\draw[arr] (ida)   -- (qvain) node[lab]{link};
+\draw[arr] (qvain) -- (etsin) node[lab]{publish};
+\draw[arr] (etsin) -- (pas)   node[lab]{retain};
+
+% --- code lane ---
+\node[codeb, below=16mm of allas] (git) {\textbf{Git / GitHub}\\code};
+\node[codeb, right=8mm of git]    (zen) {\textbf{Zenodo}\\archive};
+\draw[arr] (git) -- (zen) node[lab]{tag release};
+
+% --- DOI / publications ---
+\node[doi, right=10mm of pas, yshift=-9mm] (doi) {\textbf{DOI}\\cited in DECODE\\publications};
+\draw[arr] (etsin.south) |- (doi.west);
+\draw[arr] (pas.east)    -- (doi.north);
+\draw[arr] (zen.east)    -| (doi.south);
+
+% lane labels
+\node[font=\scriptsize\bfseries, text=fair, left=2mm of roihu, align=right]
+      {DATA\\lane};
+\node[font=\scriptsize\bfseries, text=code, left=2mm of git, align=right]
+      {CODE\\lane};
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{0.4em}
+\textbf{Step by step (data):}
+\begin{enumerate}[label=\arabic*.]
+  \item Compute on \textbf{Roihu}; keep working files in \textbf{Allas}.
+  \item When a result (posteriors, a map) is final, \textbf{freeze} it in
+        \textbf{IDA} $\to$ immutable, gets PIDs.
+  \item In \textbf{Qvain}, create the dataset record pointing at the frozen IDA
+        files; fill metadata + CC BY 4.0; \textbf{publish} $\to$ DOI.
+  \item Record appears in \textbf{Etsin} (public, searchable); cite the DOI in the paper.
+  \item Migrate outputs to keep permanently into \textbf{PAS/DPS} (planned Year~3).
+\end{enumerate}
+\textbf{Step by step (code):} develop in \textbf{Git/GitHub} $\to$ tag a release
+$\to$ \textbf{Zenodo} archives it and issues a DOI $\to$ cite in the paper.
+
+\vspace{0.5em}
+{\footnotesize \emph{Who does what:} the PhD researcher handles day-to-day storage
+hygiene, freezing and drafting Qvain records; the PI reviews before each dataset is
+published. Restricted inputs (LTBF isotopes) are never published --- only derived,
+non-identifying outputs go through this pipeline.}
+
+\end{document}

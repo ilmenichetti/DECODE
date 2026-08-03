@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{decode}{HTML}{37474F}
+\titleformat{\section}{\large\bfseries\color{decode}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.4em}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\newcommand{\kv}[2]{\textbf{#1:} #2}
+\newcommand{\tc}[1]{\textcolor{red}{[to confirm: #1]}}
+
+\begin{document}
+
+{\Large\bfseries\color{decode} DECODE --- Data Management Plan}\\[0.2em]
+{\small Decoding Ecosystem Carbon and Organic Matter Dynamics as an Ecosystem property}\\[0.6em]
+{\footnotesize
+\kv{Funder}{Research Council of Finland (Academy Project 2026)} \quad
+\kv{Application}{374952}\\
+\kv{PI}{Lorenzo Menichetti (LUKE)} \quad
+\kv{Host}{Natural Resources Institute Finland (LUKE)}\\
+\kv{Version}{1.0, \today\ (living document, reviewed annually)}
+}
+
+\hrule
+
+\vspace{0.3em}
+{\footnotesize\emph{Note:} This is the operational DMP for the funded
+project. It expands the 2500-character ``brief DMP'' submitted with application
+374952. DECODE reuses existing datasets and produces models, posteriors and maps;
+\textbf{no new field or laboratory data and no personal data are collected.}}
+
+\section{General description of the data}
+
+\subsection{Reused (input) datasets}
+DECODE is a data assimilation project. All primary datasets pre-exist; the project
+collects no new field or laboratory measurements.
+
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}p{2.6cm}p{6.2cm}p{3.0cm}p{2.6cm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Content / coverage} & \textbf{Access status} & \textbf{Format} \\
+\midrule
+\endhead
+LTBF & Long-Term Bare Fallow: 5 sites (4 EU experiments), 42--84 yr & Authorized via P.\ Barr\'e (ENS); \emph{isotopes restricted} & CSV \\
+Holisoils & 17 EU forest sites (+1 Uruguay); \textasciitilde48{,}000 respiration measurements, microbial sequencing / PLFA, 2022--2025 & LUKE is coordinator; PI in data-management team; data are publicly released \\
+ICP Forests L.\,II & 639 plots, 42 countries, 1985--present & On request (LUKE access procedure in place) & CSV \\
+LUCAS & 885 soil points w/ bacterial + fungal composition, 2015 / 2018 / 2022 & Public (ESDAC) & CSV \\
+Swedish NFI & \textasciitilde2000 forest soil points, annual 1983--present & Fee-based via SLU (\texteuro2500--4000 budgeted) & CSV \\
+Finnish NFI & \textasciitilde520 points, 2006 \& 2022--23 & Available via LUKE & CSV \\
+NextGenC & Carbon-input maps (LUKE-internal), completion end 2026 & LUKE-internal; fallback MODIS NPP / ESDAC if delayed & GeoTIFF \\
+\bottomrule
+\end{longtable}
+
+\subsection{Produced (output) data}
+\begin{itemize}
+  \item \textbf{Model code} --- Q-model framework + Bayesian MCMC posteriors, \textasciitilde0.5\,GB (R or Python; version-controlled).
+  \item \textbf{Posterior distributions} --- sequential Bayesian calibration output, \textasciitilde20\,GB (HDF5 / NetCDF).
+  \item \textbf{Vulnerability maps} --- EU-scale SOC vulnerability at 100\,m, \textasciitilde50\,GB (GeoTIFF).
+  \item \textbf{Intermediate files} --- MCMC chains, staging products (transient; see retention, \S5).
+\end{itemize}
+\textbf{Quality control:} leave-one-out cross-validation and map validation against independent field/literature observations.
+
+\section{Ethical and legal compliance}
+
+\subsection{Ethical issues}
+No personal data are processed and no human subjects, sensitive species, or
+field interventions are involved; DECODE reuses environmental/soil data only.
+No ethics-committee review is required. Personal data arising from project
+administration (recruitment, employment) are processed by LUKE as data controller
+under LUKE's HR privacy notices and the Finnish Act on the Protection of Privacy in
+Working Life (759/2004), separately from this research DMP.
+
+\subsection{Legal issues, ownership and rights}
+\begin{itemize}
+  \item \textbf{LTBF:} access authorized through Pierre Barr\'e (ENS), data are already available and delivered; isotope data are \emph{restricted} and may not be redistributed. Handled
+        under the access agreement, not opened.
+  \item \textbf{Holisoils:} LUKE is the coordinating institution and the PI is
+        on the data-management team, giving direct access; governed by the
+        Holisoils consortium data policy until public release (Nov 2026).
+  \item \textbf{ICP Forests:} accessed under the programme's data-request
+        procedure and use conditions.
+  \item \textbf{LUCAS:} public (ESDAC) under its open licence.
+  \item \textbf{Swedish NFI:} fee-based institutional access via SLU under a
+        data-delivery agreement; redistribution governed by that agreement.
+  \item \textbf{Finnish NFI / NextGenC:} LUKE-internal datasets, used under
+        institutional rights.
+  \item \textbf{Produced data:} code under GNU GPL / MIT; data outputs
+        (posteriors, maps) under Creative Commons BY 4.0. Copyright/ownership of
+        outputs rests with LUKE per its IPR policy.
+\end{itemize}
+Input-dataset licences constrain what may be openly published: derived products
+are opened only where the source terms permit. Restricted inputs (LTBF isotopes)
+are never republished; only derived, non-identifying model outputs are shared.
+
+\section{Documentation and metadata}
+To keep data and outputs findable, accessible, interoperable and reusable (FAIR):
+\begin{itemize}
+  \item \textbf{README files} accompany every dataset and output bundle (provenance, version, processing steps, licence).
+  \item \textbf{Standards:} CF-convention metadata for NetCDF; ISO 19115 metadata for GeoTIFF maps; controlled, standardized file-naming and directory conventions across CSC storage.
+  \item \textbf{Code documentation:} R code documented inline and in Markdown notebooks; analysis workflows version-controlled in Git with tagged releases.
+  \item \textbf{Discovery metadata} registered via Fairdata for persistent identification on archiving.
+\end{itemize}
+
+\section{Storage and backup during the project}
+\begin{itemize}
+  \item \textbf{Active computation:} CSC Roihu local/scratch storage.
+  \item \textbf{Project data:} CSC Allas object storage; CSC IDA for staging
+        and organizing frozen dataset versions.
+  \item \textbf{Code:} version-controlled in a public Git repository (GitHub, or a
+        LUKE GitHub organisation); the canonical location is confirmed at team
+        onboarding and recorded in the next DMP update.
+  \item \textbf{Backup:} CSC services are professionally maintained and
+        redundant; periodic snapshots of Allas/IDA contents; Git history provides
+        code backup. No project data held only on personal laptops.
+  \item \textbf{Access control:} CSC project credentials for the team; restricted
+        share links for named external collaborators; restricted inputs (LTBF
+        isotopes) kept in access-controlled locations separate from publicly accessible data.
+
+\end{itemize}
+
+\section{Opening, publishing and archiving after the project}
+
+\subsection{What is opened, where, and when}
+\begin{itemize}
+  \item \textbf{Fully open:} posterior distributions and vulnerability maps are
+        frozen in CSC IDA and deposited in Fairdata PAS/DPS (national long-term
+        preservation) with discovery via Etsin; code is released on
+        GitHub and archived in Zenodo with a citable DOI.
+  \item \textbf{Timing:} code and methods released at the corresponding
+        publication; data outputs opened on publication of each phase's results,
+        and at the latest by project end (2030-08).
+  \item \textbf{Restricted:} LTBF isotope-derived metadata are catalogued in
+        Fairdata but access stays restricted per the source agreement; reuse
+        requests routed to the data owner.
+\end{itemize}
+
+\subsection{Long-term preservation}
+Fairdata PAS/DPS provides decades-to-century preservation, free for LUKE under
+the Ministry of Education and Culture agreement. \textbf{Retention by tier:}
+published outputs (posteriors, vulnerability maps, code) will be stored for long-term
+preservation (decades--century) in PAS/DPS; transient intermediate files (MCMC
+chains, staging products) will be kept only for verification/possible reuse and
+deleted after 5 years.
+
+\section{Data management responsibilities and resources}
+
+\subsection{Responsibilities}
+The \textbf{PI (L.\ Menichetti)} is accountable for data management overall and
+approves each dataset before publication. The \textbf{doctoral researcher}
+performs day-to-day data and code documentation, freezing in IDA, drafting Qvain
+records and storage hygiene. LUKE's data-support /
+research-IT services provide infrastructure and advice; LUKE is data controller
+for any administrative personal data (see \S2).
+
+\subsection{Resources and costs}
+Data-management labour is covered by existing salaried effort (PI oversight;
+doctoral researcher). CSC services (Roihu, Allas, IDA) and the
+Fairdata services (Qvain, Etsin, PAS/DPS) are free within Finnish institutions.
+The only direct DMP-related cost is Swedish NFI access (\texteuro2500--4000,
+budgeted under Services). Tools used are open-source. The DMP is a living
+document, reviewed annually and at each phase gate, and updated in the Research
+Council of Finland online system as the project progresses.
+
+\end{document}

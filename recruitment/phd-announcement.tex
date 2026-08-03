@@ -1,0 +1,195 @@
+%% phd-announcement.tex
+%% PhD Position Announcement: DECODE Project
+%% Natural Resources Institute Finland (LUKE)
+%% Last updated: \today
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usepackage{parskip}
+\usepackage{enumitem}
+
+\title{PhD Position: Modeling Temperature Sensitivity of Soil Carbon Decomposition with Bayesian Methods --- DECODE Project}
+\author{Natural Resources Institute Finland (LUKE), Helsinki}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\itshape
+A fully-funded, four-year PhD in applied Bayesian modeling --- training with some of Europe's leading statistical-inference groups on a problem at the heart of climate prediction. Strong quantitative background required; the ecology is something you will learn.
+\end{center}
+
+\section*{Project Context: DECODE}
+
+\textbf{DECODE} (Decoding Ecosystem Carbon and Organic Matter Dynamics as an Ecosystem property) is a 4-year Research Council of Finland Academy Project (application 374952) led by Dr. Lorenzo Menichetti at the Natural Resources Institute Finland (LUKE). The project addresses a critical blind spot in Earth System Models: the assumption that soil organic carbon (SOC) decomposition has constant temperature sensitivity. Decades of evidence show this assumption is false, creating fundamental uncertainty in climate projections.
+
+European forest soils have absorbed 10\% of anthropogenic emissions since 1990, yet their carbon sinks are rapidly declining. This is a genuinely multidisciplinary project that puts hard-science tools --- physics, mathematics, computational science --- to work on ecology, which here means something specific. Soil carbon dynamics are one of the richest complex adaptive systems we know: nonlinear, feedback-driven, observed only partially and noisily, and coupled across scales from the enzyme to the continent. Modeling their response to warming is not a descriptive biology exercise --- it is one of the most tangible real-world applications of complex-systems theory, dynamical systems, and Bayesian inference you will find. DECODE will quantify how temperature sensitivity varies with (1) organic matter quality (thermodynamic controls) and (2) microbial community composition (ecological controls), then upscale these mechanisms to continental predictions with full Bayesian uncertainty quantification. Results will directly inform EU climate policy through integration with the Joint Research Centre's European Soil Data Centre and UNFCCC LULUCF reporting frameworks.
+
+\section*{Scientific Questions}
+
+The PhD student will contribute to three interconnected objectives:
+
+\begin{itemize}
+\item \textbf{Isolate quality--temperature coupling} using the long-term bare fallow (LTBF) network: How does temperature sensitivity shift as substrate quality evolves under field conditions? (Temperature sensitivity can be expressed through Arrhenius-type, Q10, or other kinetic formulations — the project will explore which best captures quality-dependent dynamics.)
+\item \textbf{Integrate microbial ecology into decomposition kinetics} using Holisoils and LUCAS datasets: Do microbial community attributes (bacterial richness, fungal biomass, fungi:bacteria ratio) predictably modulate temperature sensitivity at continental scales?
+\item \textbf{Deliver operational vulnerability predictions} by upscaling through Bayesian hierarchical modeling: Can we generate EU-scale probabilistic SOC vulnerability maps at 100~m resolution under +2°C warming?
+\end{itemize}
+
+Preliminary results from the PI's work on Holisoils data show that microbial variables alone explain 38\% of temperature sensitivity variance (cross-validated R\textsuperscript{2}), surpassing substrate quality indicators. This demonstrates the feasibility of the proposed approach.
+
+\section*{Methodological Approach}
+
+The project uses the continuous-quality (Q) model framework, mechanistically grounded in thermodynamic enzyme kinetics:
+
+\begin{equation*}
+    u(q) = u_0 \cdot e^{\Delta G^{\circ} / (RT \cdot q)}
+\end{equation*}
+
+where the $1/q$ term in the exponent means lower-quality substrates exhibit stronger temperature sensitivity. This single continuous function elegantly replaces discrete compartment approaches while maintaining thermodynamic justification.
+
+\begin{itemize}
+\item Sequential Bayesian calibration across phases (LTBF $\rightarrow$ Holisoils/LUCAS $\rightarrow$ Continental), with posteriors from each phase serving as priors for the next
+\item Hierarchical Bayesian structures allowing parameters to vary at plot, site, and biome levels
+\item Model comparison using WAIC and leave-one-out cross-validation
+\item Continental upscaling through environmental stratification (soil type, climate, vegetation, productivity)
+\item High-performance computing on CSC Roihu/Allas clusters
+\end{itemize}
+
+Two complementary models will be developed in Phase 2.2:
+\begin{itemize}
+\item \textbf{Model A (Mechanistic microbial-driven):} $E_0(q,M) = E_0(q) \cdot f_M(M)$, directly linking microbial attributes to temperature sensitivity
+\item \textbf{Model B (Biome-stratified):} Links posteriors to spatial predictors, testing whether ecological mechanisms can be captured implicitly at continental scale
+\end{itemize}
+
+\section*{The Position}
+
+We are seeking a PhD student to develop and implement the sequential Bayesian data assimilation framework that forms the core of DECODE. This is not a conventional ecology PhD, and if you come from a hard-science background it is worth saying plainly: what makes the problem hard here is the mathematics, the inference, and the computation --- the biology is the application domain, and you will be supported in learning it.
+
+\medskip
+\noindent\textbf{What you bring} is quantitative firepower --- the ability to reason about nonlinear systems, turn mechanism into mathematics, and write code that works:
+\begin{itemize}
+\item \textbf{Statistics \& mathematics} --- Bayesian hierarchical modeling, MCMC, uncertainty propagation
+\item \textbf{Computational science} --- high-performance computing, parallelized calibration, continental-scale simulation
+\item \textbf{Physical reasoning} --- comfort with thermodynamic and kinetic arguments (activation energy, continuous-quality functions)
+\end{itemize}
+
+\noindent\textbf{What you grow into} is the science that makes the methods matter --- with domain experts alongside you, so none of it is a prerequisite:
+\begin{itemize}
+\item \textbf{Complex-systems ecology \& biogeochemistry} --- how carbon, temperature, and microbial communities interact as a coupled dynamical system
+\item \textbf{Microbial ecology} --- folding community attributes (richness, biomass, fungi:bacteria ratio) into decomposition kinetics; you work with processed sequencing/PLFA data, not the wet lab
+\item \textbf{Earth-system science \& policy} --- upscaling to EU-scale predictions that feed climate reporting
+\end{itemize}
+
+The student will be enrolled at Tampere University and based at LUKE in Helsinki, with extended research visits to:
+\begin{itemize}
+\item University of Oslo (4 months total) --- advanced Bayesian methods with Valeria Vitelli
+\item ENS Paris (1 week) --- LTBF data interpretation with Pierre Barré and Elisa Bruni
+\item Czech Academy of Sciences (1 week) --- bioinformatics and microbial diversity analysis with Tijana Martinović
+\end{itemize}
+
+\section*{Requirements}
+
+\textbf{Candidates must have:}
+
+\begin{itemize}
+\item MSc in a quantitative field (applied mathematics, statistics, physics, computational ecology, agronomy, or environmental science with strong quantitative training)
+\item Demonstrated coding proficiency in any language (R, Julia, Python, C++, etc.) — we are language-agnostic, but you must be able to read, write, and debug code independently
+\item Strong mathematical foundation (linear algebra, probability theory, differential equations)
+\item Ability to think abstractly about complex, nonlinear systems
+\item Interest in applying quantitative methods to environmental problems
+\end{itemize}
+
+\textbf{Desirable skills:}
+
+\begin{itemize}
+\item Experience with Bayesian statistics, hierarchical modeling, or MCMC methods
+\item Familiarity with thermodynamic principles or enzyme kinetics
+\item Background in geostatistics, spatial modeling, or data assimilation
+\item Experience with high-performance computing or parallel programming
+\item Knowledge of microbial ecology, soil science, or biogeochemistry
+\end{itemize}
+
+\section*{Supervision and Network}
+
+\begin{itemize}
+\item \textbf{Main supervisor:} Dr. Lorenzo Menichetti (LUKE/Helsinki) --- ecosystem modeler, Bayesian calibration expert, PI of DECODE
+\item \textbf{Co-supervisors:} Dr. Valeria Vitelli (University of Oslo) --- statistical models for high-dimensional data; Dr. Henri Pesonen (Tampere University) --- applied statistics, hierarchical models
+\item \textbf{Technical advisor:} Prof. Aki Vehtari (Aalto University) --- internationally leading expert in Bayesian inference and hierarchical modeling
+\item \textbf{In-team support:} Maisa Damlatzhan (LUKE) --- applied mathematician building the Q-model and Bayesian calibration pipeline; day-to-day collaborator on the data-assimilation framework
+\item \textbf{Collaborators:} ENS Paris, Stockholm University, SLU Uppsala, Czech Academy of Sciences, JRC Ispra
+\end{itemize}
+
+The student will join a pan-European network of leading environmental modelers, statisticians, and ecologists, with direct engagement with EU policy bodies through the Joint Research Centre.
+
+\section*{Training and Career Development}
+
+The PhD training will develop expertise in:
+
+\begin{itemize}
+\item Bayesian hierarchical modeling and sequential data assimilation
+\item Thermodynamic modeling of biogeochemical processes
+\item High-performance computing for environmental applications
+\item Bioinformatics and microbial community analysis
+\item Continental-scale upscaling and uncertainty quantification
+\item Scientific writing and presentation (target: 4 peer-reviewed publications + thesis)
+\item Policy engagement (JRC/ESDAC integration, UNFCCC reporting)
+\end{itemize}
+
+These skills are in high demand across academia, environmental consulting, climate risk modeling, and data-intensive industries. The student will have access to \textbf{Finland's national computational infrastructure through CSC} (IT Center for Science), including the Roihu supercomputer for parallelized Bayesian calibrations and the Allas services for scalable data storage and analysis. The student will graduate with a unique combination of ecological theory, advanced statistical inference, and computational implementation — addressing critical skills gaps in environmental sciences.
+
+\section*{Datasets}
+
+The student will work with major European datasets:
+
+\begin{itemize}
+\item LTBF (Long-Term Bare Fallow): 5 sites, 42–84 years, extreme organic matter quality gradients
+\item Holisoils: 17 European forest sites, 48,000 respiration measurements with microbial sequencing/PLFA
+\item LUCAS: 885 soil points with bacterial+fungal composition across EU
+\item ICP Forests Level II: 639 plots, 42 countries, multi-decadal temporal coverage
+\item Swedish and Finnish National Forest Inventories: ~2,500 combined soil points for validation
+\end{itemize}
+
+\section*{Practical Information}
+
+\begin{itemize}
+\item \textbf{Position:} 4-year PhD position (100\% FTE)
+\item \textbf{Location:} Natural Resources Institute Finland (LUKE), Helsinki (primary); Tampere University (enrollment)
+\item \textbf{Application deadline:} September 30, 2026
+\item \textbf{Ideal start date:} November 2026 (flexible)
+\item \textbf{Salary:} According to LUKE PhD salary scale
+\end{itemize}
+
+\section*{Application}
+
+Please send the following materials as a single PDF file to \texttt{lorenzo.menichetti@luke.fi} with ``DECODE PhD Application'' in the subject line:
+
+\begin{itemize}
+\item Curriculum Vitae
+\item Motivation letter (maximum 2 pages) describing your quantitative background, coding experience, and interest in the project
+\end{itemize}
+
+\section*{About DECODE}
+
+DECODE is funded by the Research Council of Finland (2026 Academy Project Funding, application 374952) with a total budget of €761,000 over 48 months. The project will deliver:
+
+\begin{itemize}
+\item EU-scale probabilistic SOC vulnerability map at 100~m resolution under +2°C warming
+\item Policy integration package for JRC European Soil Data Centre and UNFCCC LULUCF reporting
+\item Open-access code and data (GitHub/Zenodo with CSC long-term storage)
+\item Four peer-reviewed publications in leading journals (Biogeosciences, GCB, Geoderma, Nature Climate Change, etc.)
+\end{itemize}
+
+Further information about the project is available upon request. Questions about the position can be directed to Dr. Lorenzo Menichetti (\texttt{lorenzo.menichetti@luke.fi}).
+
+\section*{Equal Opportunity}
+
+LUKE is committed to promoting equality and diversity. We encourage applications from all qualified candidates regardless of gender, nationality, or background.
+
+\end{document}

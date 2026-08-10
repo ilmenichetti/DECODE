@@ -229,6 +229,85 @@ chk_milestone_coverage <- function(fr, rep) {
                 sprintf("phase %s has no deliverable milestone attached", pid))
 }
 
+# Obligations: required fields, controlled vocabularies, well-formed timing.
+chk_obligations <- function(p, fr, rep) {
+  ob <- fr$obligations
+  if (is.null(ob)) {
+    add_issue(rep, "INFO", "obligations", "-", "plan declares no obligations")
+    return(invisible(NULL))
+  }
+  kinds  <- c("report", "payment", "notification", "compliance")
+  owners <- c("pi", "site", "shared")
+  states <- c("pending", "done", "n-a", "recurring", "conditional")
+
+  for (i in seq_len(nrow(ob))) {
+    o <- ob[i, ]
+    for (k in c("name", "kind", "owner", "source"))
+      if (is.na(o[[k]]))
+        add_issue(rep, "ERROR", "obligation-fields", o$id,
+                  sprintf("obligation %s is missing '%s'", o$id, k))
+    if (!is.na(o$kind) && !o$kind %in% kinds)
+      add_issue(rep, "ERROR", "obligation-kind", o$id,
+                sprintf("%s kind '%s' not in {%s}", o$id, o$kind,
+                        paste(kinds, collapse = ", ")))
+    if (!is.na(o$owner) && !o$owner %in% owners)
+      add_issue(rep, "ERROR", "obligation-owner", o$id,
+                sprintf("%s owner '%s' not in {%s}", o$id, o$owner,
+                        paste(owners, collapse = ", ")))
+    if (!o$status %in% states)
+      add_issue(rep, "ERROR", "obligation-status", o$id,
+                sprintf("%s status '%s' not in {%s}", o$id, o$status,
+                        paste(states, collapse = ", ")))
+
+    # Exactly one timing form: due | recur | trigger.
+    n_timing <- sum(!is.na(o$due), nzchar(o$recur_days), !is.na(o$trigger))
+    if (n_timing == 0)
+      add_issue(rep, "ERROR", "obligation-timing", o$id,
+                sprintf("%s declares none of due/recur/trigger", o$id))
+    if (n_timing > 1)
+      add_issue(rep, "ERROR", "obligation-timing", o$id,
+                sprintf("%s declares %d of due/recur/trigger (exactly one allowed)",
+                        o$id, n_timing))
+
+    if (nzchar(o$recur_days)) {
+      days <- strsplit(o$recur_days, ",")[[1]]
+      bad  <- days[!grepl("^[0-1][0-9]-[0-3][0-9]$", days)]
+      for (b in bad)
+        add_issue(rep, "ERROR", "obligation-recur", o$id,
+                  sprintf("%s recur month_day '%s' is not MM-DD", o$id, b))
+      if (is.na(o$recur_from) || is.na(o$recur_to))
+        add_issue(rep, "ERROR", "obligation-recur", o$id,
+                  sprintf("%s recur is missing from/to", o$id))
+      else if (o$recur_to < o$recur_from)
+        add_issue(rep, "ERROR", "obligation-recur", o$id,
+                  sprintf("%s recur to (%s) precedes from (%s)",
+                          o$id, o$recur_to, o$recur_from))
+    }
+
+    if (o$lead_days < 0)
+      add_issue(rep, "ERROR", "obligation-lead", o$id,
+                sprintf("%s lead_days is negative (%d)", o$id, o$lead_days))
+    if (!is.na(o$milestone) && !o$milestone %in% fr$ms$id)
+      add_issue(rep, "ERROR", "ref-obligation", o$id,
+                sprintf("%s references unknown milestone '%s'", o$id, o$milestone))
+    if (o$status %in% c("pending", "recurring") && is.na(o$evidence))
+      add_issue(rep, "INFO", "obligation-evidence", o$id,
+                sprintf("%s has no 'evidence' — unclear what discharges it", o$id))
+  }
+}
+
+# Dated obligations that have fallen due while still marked pending.
+chk_obligations_overdue <- function(fr, rep, today = Sys.Date()) {
+  inst <- fr$ob_inst
+  if (is.null(inst) || !nrow(inst)) return(invisible(NULL))
+  late <- inst[inst$date < today & inst$status == "pending", ]
+  for (i in seq_len(nrow(late)))
+    add_issue(rep, "WARNING", "obligation-overdue", late$obligation_id[i],
+              sprintf("%s was due %s (%d d ago) and is still 'pending'",
+                      late$obligation_id[i], late$date[i],
+                      as.integer(today - late$date[i])))
+}
+
 # Budget arithmetic.
 chk_budget <- function(p, rep) {
   b <- p$budget
@@ -277,7 +356,9 @@ validate_plan <- function(p) {
     ms        = plan_milestones(p),
     risks     = plan_risks(p),
     resources = plan_resources(p),
-    events    = plan_events(p))
+    events    = plan_events(p),
+    obligations = plan_obligations(p),
+    ob_inst   = obligation_instances(p))
   rep <- new_report()
   chk_charter(p, rep)
   chk_unique_ids(fr, rep)
@@ -289,6 +370,8 @@ validate_plan <- function(p) {
   chk_dep_timing(fr, rep)
   chk_milestone_timing(fr, rep)
   chk_milestone_coverage(fr, rep)
+  chk_obligations(p, fr, rep)
+  chk_obligations_overdue(fr, rep)
   chk_budget(p, rep)
   chk_ranges(fr, rep)
   rep$issues

@@ -1,0 +1,801 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//LUKE//DECODE project agenda//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:DECODE (DECODE)
+BEGIN:VEVENT
+UID:ob-confirm-20260805@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20260805
+DTEND;VALUE=DATE:20260806
+SUMMARY:DECODE Obligation: Confirm acceptance of the funding decision (PI +
+  site of research)
+DESCRIPTION:Owner: PI + LUKE\nPlan id: ob-confirm\nReference: Decision 3749
+ 52\, 'Use of research grant'
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Confirm acceptance of the funding decision (PI + site
+  of research)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p0-20260901@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20260901
+DTEND;VALUE=DATE:20260902
+SUMMARY:DECODE Phase: Phase 0 — Initiation & Mobilization — starts
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p0\nReference: p0
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 0 — Initiation & Mobilization — starts
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-dmp-20261130@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:DECODE Deliverable: Data Management Plan submitted to RCF
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: m-dmp\nReference: wp0.3\; T
+  §2.2.2\; call conditions (within 8 weeks of the decision)
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:m-phd-20261130@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:DECODE Milestone: PhD researcher hired (postdoc per contingency\, r
+ isk r1)
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: m-phd\nReference: wp0.1
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: PhD researcher hired (postdoc per contingency\, risk 
+ r1)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p0-20261231@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:DECODE Phase: Phase 0 — Initiation & Mobilization — ends
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p0\nReference: p0
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 0 — Initiation & Mobilization — ends
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-ipr-20261231@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:DECODE Obligation: Written agreement on ownership/use of results an
+ d data with partners
+DESCRIPTION:Owner: PI\nPlan id: ob-ipr\nReference: T §5
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P30D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Written agreement on ownership/use of results and dat
+ a with partners
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-csc-20261231@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:DECODE Milestone: CSC compute environment operational
+DESCRIPTION:Owner: Maisa Damlatzhan\nPlan id: m-csc\nReference: wp0.5
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: CSC compute environment operational
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-data-20261231@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:DECODE Milestone: Core data access secured (Holisoils\, LUCAS\, LTB
+ F\, NFI)
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: m-data\nReference: wp0.4
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Core data access secured (Holisoils\, LUCAS\, LTBF\, 
+ NFI)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-kickoff-20261231@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:DECODE Milestone: Project kick-off & onboarding complete
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: m-kickoff\nReference: wp0.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Project kick-off & onboarding complete
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-20270101@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:DECODE Phase: Phase 1 — Model Development — starts
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p1\nReference: p1
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 1 — Model Development — starts
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20270120@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period Sep-Dec 2026 (1/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od Sep-Dec 2026 (1/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-pi-su-20270401@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:DECODE Mobility: PI visit: Stockholm Univ. (Manzoni) (to 07 Apr 202
+ 7)
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: ev-pi-su\nReference: -
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: PI visit: Stockholm Univ. (Manzoni) (to 07 Apr 2027)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-pi-slu-20270501@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:DECODE Mobility: PI visit: SLU Uppsala (Josefsson Ortiz) (to 14 May
+  2027)
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: ev-pi-slu\nReference: -
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: PI visit: SLU Uppsala (Josefsson Ortiz) (to 14 May 20
+ 27)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20270520@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period Jan-Apr 2027 (2/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od Jan-Apr 2027 (2/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2.1-20270601@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:DECODE Phase: Phase 2.1 — LTBF Calibration — starts
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p2.1\nReference: p2.1
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 2.1 — LTBF Calibration — starts
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p1-20270630@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:DECODE Phase: Phase 1 — Model Development — ends
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p1\nReference: p1
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 1 — Model Development — ends
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-d1-20270630@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:DECODE Deliverable: D1: Functional model implementation + documente
+ d code
+DESCRIPTION:Owner: PhD student (TBH)\nPlan id: m-d1\nReference: wp1.4
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: D1: Functional model implementation + documented code
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-dmp-review-20270901@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:DECODE Obligation: Annual review/update of the Data Management Plan
+  (1/3)
+DESCRIPTION:Owner: PI\nPlan id: ob-dmp-review\nReference: Internal practice
+  (DMP is a living document)\; T §2.2.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Annual review/update of the Data Management Plan (1/3
+ )
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20270920@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period May-Aug 2027 (3/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od May-Aug 2027 (3/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20280120@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280121
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period Sep-Dec 2027 (4/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od Sep-Dec 2027 (4/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2.2-20280301@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:DECODE Phase: Phase 2.2 — Hierarchical Calibration & Model Comparis
+ on — starts
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p2.2\nReference: p2.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 2.2 — Hierarchical Calibration & Model Comparis
+ on — starts
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-phd-ens-20280301@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280302
+SUMMARY:DECODE Mobility: PhD visit: ENS Paris (LTBF\, Barre/Bruni) (to 07 M
+ ar 2028)
+DESCRIPTION:Owner: PhD student (TBH)\nPlan id: ev-phd-ens\nReference: -
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: PhD visit: ENS Paris (LTBF\, Barre/Bruni) (to 07 Mar 
+ 2028)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2.1-20280331@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280331
+DTEND;VALUE=DATE:20280401
+SUMMARY:DECODE Phase: Phase 2.1 — LTBF Calibration — ends
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p2.1\nReference: p2.1
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 2.1 — LTBF Calibration — ends
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-d2-20280331@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280331
+DTEND;VALUE=DATE:20280401
+SUMMARY:DECODE Deliverable: D2: LTBF posteriors + recalibrated model
+DESCRIPTION:Owner: PhD student (TBH)\nPlan id: m-d2\nReference: wp2.1.3
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: D2: LTBF posteriors + recalibrated model
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-pub1-20280331@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280331
+DTEND;VALUE=DATE:20280401
+SUMMARY:DECODE Deliverable: Publication 1 submitted
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: m-pub1\nReference: wp2.1.4
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Publication 1 submitted
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20280520@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280520
+DTEND;VALUE=DATE:20280521
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period Jan-Apr 2028 (5/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od Jan-Apr 2028 (5/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-phd-oslo1-20280601@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280601
+DTEND;VALUE=DATE:20280602
+SUMMARY:DECODE Mobility: PhD visit: Oslo (Vitelli) — 1 mo (to 30 Jun 2028)
+DESCRIPTION:Owner: PhD student (TBH)\nPlan id: ev-phd-oslo1\nReference: -
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: PhD visit: Oslo (Vitelli) — 1 mo (to 30 Jun 2028)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-dmp-review-20280901@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280901
+DTEND;VALUE=DATE:20280902
+SUMMARY:DECODE Obligation: Annual review/update of the Data Management Plan
+  (2/3)
+DESCRIPTION:Owner: PI\nPlan id: ob-dmp-review\nReference: Internal practice
+  (DMP is a living document)\; T §2.2.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Annual review/update of the Data Management Plan (2/3
+ )
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20280920@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20280920
+DTEND;VALUE=DATE:20280921
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period May-Aug 2028 (6/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od May-Aug 2028 (6/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-phd-cz-20290101@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290101
+DTEND;VALUE=DATE:20290102
+SUMMARY:DECODE Mobility: PhD visit: Czech Acad. (Martinovic) (to 07 Jan 202
+ 9)
+DESCRIPTION:Owner: PhD student (TBH)\nPlan id: ev-phd-cz\nReference: -
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: PhD visit: Czech Acad. (Martinovic) (to 07 Jan 2029)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20290120@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290120
+DTEND;VALUE=DATE:20290121
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period Sep-Dec 2028 (7/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od Sep-Dec 2028 (7/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ev-phd-oslo2-20290401@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290401
+DTEND;VALUE=DATE:20290402
+SUMMARY:DECODE Mobility: PhD visit: Oslo (Vitelli) — 3 mo (to 30 Jun 2029)
+DESCRIPTION:Owner: PhD student (TBH)\nPlan id: ev-phd-oslo2\nReference: -
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: PhD visit: Oslo (Vitelli) — 3 mo (to 30 Jun 2029)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20290520@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290520
+DTEND;VALUE=DATE:20290521
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period Jan-Apr 2029 (8/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od Jan-Apr 2029 (8/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-d3-20290630@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290630
+DTEND;VALUE=DATE:20290701
+SUMMARY:DECODE Deliverable: D3: Models A & B + comparative analysis
+DESCRIPTION:Owner: Maisa Damlatzhan\nPlan id: m-d3\nReference: wp2.2.4
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: D3: Models A & B + comparative analysis
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p3-20290801@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290801
+DTEND;VALUE=DATE:20290802
+SUMMARY:DECODE Phase: Phase 3 — Continental Upscaling & Vulnerability Mappi
+ ng — starts
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p3\nReference: p3
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 3 — Continental Upscaling & Vulnerability Mappi
+ ng — starts
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p2.2-20290831@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290831
+DTEND;VALUE=DATE:20290901
+SUMMARY:DECODE Phase: Phase 2.2 — Hierarchical Calibration & Model Comparis
+ on — ends
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p2.2\nReference: p2.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 2.2 — Hierarchical Calibration & Model Comparis
+ on — ends
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-pub23-20290831@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290831
+DTEND;VALUE=DATE:20290901
+SUMMARY:DECODE Deliverable: Publications 2 & 3 submitted
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: m-pub23\nReference: wp2.2.6
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Publications 2 & 3 submitted
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-dmp-review-20290901@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290901
+DTEND;VALUE=DATE:20290902
+SUMMARY:DECODE Obligation: Annual review/update of the Data Management Plan
+  (3/3)
+DESCRIPTION:Owner: PI\nPlan id: ob-dmp-review\nReference: Internal practice
+  (DMP is a living document)\; T §2.2.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P14D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Annual review/update of the Data Management Plan (3/3
+ )
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20290920@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20290920
+DTEND;VALUE=DATE:20290921
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period May-Aug 2029 (9/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od May-Aug 2029 (9/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20300120@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20300120
+DTEND;VALUE=DATE:20300121
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period Sep-Dec 2029 (10/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od Sep-Dec 2029 (10/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-20300520@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20300520
+DTEND;VALUE=DATE:20300521
+SUMMARY:DECODE Obligation: Payment application (4-month reporting period) —
+  period Jan-Apr 2030 (11/11)
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay\nReference: T §
+ 3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P21D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Payment application (4-month reporting period) — peri
+ od Jan-Apr 2030 (11/11)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-extension-20300630@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20300630
+DTEND;VALUE=DATE:20300701
+SUMMARY:DECODE Obligation: Last date to apply for a funding-period extensio
+ n
+DESCRIPTION:Owner: PI\nPlan id: ob-extension\nReference: T §4.1
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P60D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Last date to apply for a funding-period extension
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-d4-20300630@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20300630
+DTEND;VALUE=DATE:20300701
+SUMMARY:DECODE Deliverable: D4: EU SOC vulnerability map (100 m)
+DESCRIPTION:Owner: PhD student (TBH)\nPlan id: m-d4\nReference: wp3.3
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: D4: EU SOC vulnerability map (100 m)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:p3-20300831@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20300831
+DTEND;VALUE=DATE:20300901
+SUMMARY:DECODE Phase: Phase 3 — Continental Upscaling & Vulnerability Mappi
+ ng — ends
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: p3\nReference: p3
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Phase 3 — Continental Upscaling & Vulnerability Mappi
+ ng — ends
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-d5-20300831@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20300831
+DTEND;VALUE=DATE:20300901
+SUMMARY:DECODE Deliverable: D5: JRC/ESDAC policy integration package
+DESCRIPTION:Owner: Lorenzo Menichetti\nPlan id: m-d5\nReference: wp3.4
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: D5: JRC/ESDAC policy integration package
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m-thesis-20300831@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20300831
+DTEND;VALUE=DATE:20300901
+SUMMARY:DECODE Deliverable: PhD thesis + Publication 4
+DESCRIPTION:Owner: PhD student (TBH)\nPlan id: m-thesis\nReference: wp3.5
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: PhD thesis + Publication 4
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-pay-final-20301031@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20301031
+DTEND;VALUE=DATE:20301101
+SUMMARY:DECODE Obligation: Final payment application
+DESCRIPTION:Owner: LUKE (site of research)\nPlan id: ob-pay-final\nReferenc
+ e: T §3.6.2
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P30D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Final payment application
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-final-report-20301130@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20301130
+DTEND;VALUE=DATE:20301201
+SUMMARY:DECODE Obligation: Final report to RCF
+DESCRIPTION:Owner: PI\nPlan id: ob-final-report\nReference: T §6.3
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:-P90D
+ACTION:DISPLAY
+DESCRIPTION:Upcoming: Final report to RCF
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ob-records-20401130@decode.luke.fi
+DTSTAMP:20260810T135724Z
+DTSTART;VALUE=DATE:20401130
+DTEND;VALUE=DATE:20401201
+SUMMARY:DECODE Obligation: Retain project documents and material for audit
+DESCRIPTION:Owner: PI + LUKE\nPlan id: ob-records\nReference: T §7
+CATEGORIES:DECODE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -167,3 +167,261 @@ risks:
   - {id: r4, name: "Microbial-climate relationships unsupported by data", probability: 2, impact: 3, response: "Biome-stratification fallback (Model B); negative results still advance understanding."}
   - {id: r5, name: "Insufficient computational capacity", probability: 2, impact: 2, response: "Reduce spatial resolution / simplify uncertainty; CSC scales 1-2 orders of magnitude."}
   - {id: r6, name: "Holisoils data release slips past Nov 2026", probability: 2, impact: 4, response: "PI is in the project data-management team; direct access; Phase 2.2 not until 2028."}
+
+# ---- 8. OBLIGATIONS (administrative duties toward the funder) ---------------
+# Contractual/administrative duties, kept SEPARATE from milestones[]: milestones
+# are scientific checkpoints that attach to a work package and feed the Gantt
+# and EVM; obligations are recurring or conditional funder duties that would
+# swamp those views. `agenda.R` merges both into the chronological agenda.
+#
+# Every entry cites its legal basis in `source` — "T <section>" = Research
+# Council of Finland Standard Terms for Funding 2025, appended to decision
+# notification 374952 (Project_documentation/Submitted_grant/).
+#
+# TIMING — exactly one of:
+#   due:     <date>          one-off, fixed date
+#   recur:   {month_days: ["MM-DD", ...], from: <date>, to: <date>}
+#                            expanded to one instance per listed day per year,
+#                            clipped to [from, to] inclusive
+#   trigger: "<text>"        conditional / on-request; no date, never in the
+#                            dated agenda, always in the reporting checklist
+#
+# FIELDS
+#   kind:    report | payment | notification | compliance
+#   owner:   pi | site | shared        (site = LUKE, the funding recipient)
+#   status:  pending | done | n-a | recurring | conditional
+#   lead_days: internal early-warning offset before `due` (agenda + ICS alarm)
+#   evidence:  what must exist / be attached when the duty is discharged
+#   submit:    where it is filed
+#   milestone: optional cross-ref into milestones[]
+obligations:
+
+  # --- Start-of-project ------------------------------------------------------
+  - id: ob-confirm
+    name: "Confirm acceptance of the funding decision (PI + site of research)"
+    kind: notification
+    owner: shared
+    source: "Decision 374952, 'Use of research grant'"
+    due: 2026-08-05                # decision 2026-06-10 + 8 weeks
+    lead_days: 14
+    status: pending                # VERIFY with LUKE research services — deadline has passed
+    evidence: "Confirmation recorded in RCF online services"
+    submit: "RCF online services"
+    note: >-
+      Funding cannot be used until confirmed. Believed handled by LUKE research
+      services in June 2026 but unverified — confirm and set status to done.
+
+  - id: ob-advance
+    name: "Application for advance payment"
+    kind: payment
+    owner: site
+    source: "T §3.6.1"
+    trigger: "Only if advances are available to the site of research"
+    status: n-a
+    note: >-
+      §3.6.1 excludes government accounting entities such as government research
+      institutes; LUKE is one, so no advance is expected. Had it applied, a
+      project starting mid-year must apply by 20 Nov 2026. CONFIRM with LUKE.
+
+  - id: ob-dmp
+    name: "Data Management Plan submitted to RCF"
+    kind: compliance
+    owner: pi
+    source: "T §2.2.2; call conditions (within 8 weeks of the decision)"
+    due: 2026-07-01                # actual submission date; deadline was ~2026-08-05
+    lead_days: 0
+    status: done
+    milestone: m-dmp
+    evidence: "project_management/descriptions/dmp.pdf (uploaded as DECODE_DMP_374952.pdf)"
+    submit: "RCF online services (file attachment)"
+    note: >-
+      Submitted early, 2026-07-01, before the project start date. Precondition
+      for the first payment. NOTE: milestone m-dmp still carries the planned
+      date 2026-11-30 — the two disagree, see the open question in
+      context/decode-management-approach.md. Distinct from ob-confirm, which is
+      a separate 8-week duty from the decision notification itself.
+
+  - id: ob-ipr
+    name: "Written agreement on ownership/use of results and data with partners"
+    kind: compliance
+    owner: pi
+    source: "T §5"
+    due: 2026-12-31                # at project launch, with kick-off
+    lead_days: 30
+    status: pending
+    evidence: "Signed agreements with collaborating institutions"
+    submit: "Project records (LUKE)"
+
+  # --- Recurring during the funding period -----------------------------------
+  - id: ob-pay
+    name: "Payment application (4-month reporting period)"
+    kind: payment
+    owner: site
+    source: "T §3.6.2"
+    recur: {month_days: ["01-20", "05-20", "09-20"], from: 2027-01-20, to: 2030-05-20}
+    lead_days: 21
+    status: recurring
+    evidence: >-
+      Full-cost outturn from project accounting + hours worked from work-time
+      monitoring (FTE specification). Due 20 Jan covers Sep-Dec; 20 May covers
+      Jan-Apr; 20 Sep covers May-Aug.
+    submit: "RCF online services (LUKE submits from its own system)"
+    note: >-
+      The Sep 2030 instance is replaced by ob-pay-final. LUKE's internal cut-off
+      is earlier than the RCF date — CONFIRM and adjust lead_days.
+
+  - id: ob-timesheets
+    name: "Work-time monitoring for all project staff"
+    kind: compliance
+    owner: shared
+    source: "T §3.6.2 (basis for payment-application reporting)"
+    trigger: "Continuous — monthly, feeds every payment application"
+    status: recurring
+    evidence: "LUKE work-time records for PI, PhD researcher, Maisa"
+
+  - id: ob-dmp-review
+    name: "Annual review/update of the Data Management Plan"
+    kind: compliance
+    owner: pi
+    source: "Internal practice (DMP is a living document); T §2.2.2"
+    recur: {month_days: ["09-01"], from: 2027-09-01, to: 2030-08-31}
+    lead_days: 14
+    status: recurring
+    evidence: "Updated dmp.tex/pdf, changes noted in the revision history"
+
+  - id: ob-oa-articles
+    name: "Open access + CC licence for each peer-reviewed article"
+    kind: compliance
+    owner: pi
+    source: "T §2.2.1"
+    trigger: "On each article acceptance (Pub 1-4)"
+    status: recurring
+    evidence: >-
+      Immediate OA (published or self-archived), CC BY 4.0 as a rule (CC BY-SA
+      4.0, CC0, CC BY-ND also permitted), DOI recorded for the final report.
+
+  - id: ob-oa-data
+    name: "Open access to research data after publication"
+    kind: compliance
+    owner: pi
+    source: "T §2.2.2"
+    trigger: "As soon as possible after each publication of results"
+    status: recurring
+    evidence: >-
+      FAIR data deposited (Fairdata IDA/Etsin, Zenodo); if data cannot be opened,
+      metadata must still be deposited in a national/international data finder.
+
+  # --- Conditional / on request ----------------------------------------------
+  - id: ob-monitoring
+    name: "Monitoring report"
+    kind: report
+    owner: pi
+    source: "T §6.1"
+    trigger: "If requested by RCF during the funding period"
+    status: conditional
+    note: "Method, deadline and contents are specified separately by RCF."
+
+  - id: ob-progress
+    name: "Progress report"
+    kind: report
+    owner: pi
+    source: "T §6.2"
+    trigger: "When applying for other RCF funding while DECODE is ongoing"
+    status: conditional
+    note: >-
+      Appended to the new application; one per ongoing project without a final
+      report. Does not substitute the final report.
+
+  - id: ob-deviation-annual
+    name: "Notify significant deviation in annual instalments"
+    kind: notification
+    owner: pi
+    source: "T §4.3"
+    trigger: "Annual spend deviates ~15% from the cost estimate — notify without delay"
+    status: conditional
+    submit: "RCF online services > My applications > Decided > Additional information"
+
+  - id: ob-deviation-use
+    name: "Notify significant deviation in the use of funding"
+    kind: notification
+    owner: pi
+    source: "T §4.2"
+    trigger: "Significant departure from the cost estimate or purpose of use"
+    status: conditional
+    submit: "RCF online services > My applications > Decisions > Additional information"
+
+  - id: ob-change
+    name: "Change application (extension, PI/site change, substantial plan change)"
+    kind: notification
+    owner: pi
+    source: "T §4.1"
+    trigger: "Before any change requiring RCF approval; one pending application at a time"
+    status: conditional
+    note: >-
+      A funding-period EXTENSION must be applied for no later than two months
+      before the end of the period — see ob-extension for that hard date.
+
+  - id: ob-extension
+    name: "Last date to apply for a funding-period extension"
+    kind: notification
+    owner: pi
+    source: "T §4.1"
+    due: 2030-06-30                # project finish - 2 months
+    lead_days: 60
+    status: conditional
+    note: "Only if an extension is wanted; the date is the deadline, not a commitment."
+
+  - id: ob-audit
+    name: "Auditor's report"
+    kind: report
+    owner: site
+    source: "T §6.4"
+    trigger: "Only if separately requested by RCF, or on a sample-based audit"
+    status: n-a
+    note: >-
+      Not mandatory for DECODE: audit is required at an RCF contribution of
+      1,000,000 EUR or more; DECODE's is 532,700 EUR. If requested, due within
+      three months of the end of the funding period and included in the final
+      payment application.
+
+  # --- Close-out --------------------------------------------------------------
+  - id: ob-pay-final
+    name: "Final payment application"
+    kind: payment
+    owner: site
+    source: "T §3.6.2"
+    due: 2030-10-31                # project finish + 2 months
+    lead_days: 30
+    status: pending
+    evidence: "Final full-cost outturn for the whole project"
+    submit: "RCF online services"
+
+  - id: ob-final-report
+    name: "Final report to RCF"
+    kind: report
+    owner: pi
+    source: "T §6.3"
+    due: 2030-11-30                # project finish + 3 months
+    lead_days: 90
+    status: pending
+    evidence: >-
+      Scientific reporting + publication list with persistent identifiers (DOIs)
+      so open access can be verified. Public document. Obligation follows the PI
+      even after a change of employer.
+    submit: "RCF online services"
+    note: >-
+      Gating: future RCF applications are not processed without final/progress
+      reports on earlier projects.
+
+  - id: ob-records
+    name: "Retain project documents and material for audit"
+    kind: compliance
+    owner: shared
+    source: "T §7"
+    due: 2040-11-30                # ~10 years from adoption of the final report
+    lead_days: 0
+    status: pending
+    evidence: "Accounting, work-time records, agreements, data and code archives"
+    note: >-
+      Right of inspection lasts ten years from adoption of the final report; the
+      date here assumes adoption at submission (2030-11-30) and is indicative.

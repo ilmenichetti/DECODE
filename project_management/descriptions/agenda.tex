@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{decode}{HTML}{37474F}
+\titleformat{\section}{\large\bfseries\color{decode}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.4em}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\pagestyle{empty}
+
+\newcommand{\kv}[2]{\textbf{#1:} #2}
+
+\begin{document}
+
+{\Large\bfseries\color{decode} DECODE --- Project Agenda}\\[0.2em]
+{\small Every dated commitment in the plan, in one chronological list}\\[0.6em]
+{\footnotesize
+\kv{Funder}{Research Council of Finland (Academy Project 2026)} \quad
+\kv{Decision}{374952}\\
+\kv{PI}{Lorenzo Menichetti (LUKE)} \quad
+\kv{Period}{2026-09-01 -- 2030-08-31 (48 months)}\\
+\kv{Generated}{\today\ from \texttt{project\_management/plan/decode.yaml}}
+}
+
+\hrule
+
+\section{What this is}
+This document is the project's single dated list. It is \emph{generated} from
+the plan (\texttt{plan/decode.yaml}) by \texttt{tools/agenda.R}; do not edit the
+table by hand, because the next regeneration overwrites it. To change a date,
+change the plan and re-run:
+
+\begin{quote}\ttfamily
+Rscript project\_management/tools/validate.R\\
+Rscript project\_management/tools/agenda.R\\
+cd project\_management/descriptions \&\& latexmk -pdf agenda.tex
+\end{quote}
+
+It answers \emph{when}. For \emph{how} each funder obligation is discharged ---
+what to prepare, where to file it, which clause of the funding terms requires
+it --- see the companion document \texttt{reporting.pdf}.
+
+\section{How to read it}
+Rows carry a type:
+
+\begin{description}[leftmargin=2.2em,style=nextline,font=\bfseries]
+  \item[Phase] start and end of a work-plan phase; the skeleton the rest hangs on.
+  \item[Obligation] an administrative duty toward the Research Council of
+    Finland (RCF). \emph{Owner} says who discharges it --- several are LUKE's,
+    not the PI's, but the PI supplies the inputs.
+  \item[Deliverable] a contractual output of the project.
+  \item[Milestone] an internal checkpoint, not contractual.
+  \item[Mobility] a research visit; the date shown is departure.
+\end{description}
+
+The \emph{Reference} recorded in \texttt{agenda.csv} cites, for obligations, the
+clause of the RCF Standard Terms for Funding 2025 that imposes the duty
+(``T \S x''), and for milestones the work package that produces them.
+
+\section{Two dates that are not commitments}
+Two rows are deadlines rather than intentions, and should not be read as things
+the project has undertaken to do:
+
+\begin{itemize}
+  \item \textbf{30 June 2030} --- the last date on which an extension of the
+    funding period \emph{could} be applied for (two months before the end). It
+    appears so the option does not expire unnoticed.
+  \item \textbf{30 November 2040} --- the indicative end of the ten-year
+    record-retention period, counted from adoption of the final report.
+\end{itemize}
+
+\section{Calendar}
+\texttt{tools/agenda.R} also writes \texttt{generated/decode.ics}, holding the
+same rows as all-day events with reminders set from each item's lead time.
+Import it once into Outlook and the deadlines appear where you already look;
+re-import after a plan change (the event UIDs are stable, so entries update
+rather than duplicate). \texttt{generated/agenda.csv} carries the same rows for
+spreadsheet use.
+
+During the project, the quickest view is the rolling window:
+
+\begin{quote}\ttfamily
+Rscript project\_management/tools/agenda.R -{}-next 90
+\end{quote}
+
+\section{The agenda}
+
+\input{../generated/agenda-table.tex}
+
+\end{document}

@@ -84,6 +84,49 @@ The user wants to manage [[decode-project-overview]] using **PMI standards** (he
    2026-09-30 / start Nov 2026, but the call was still unopened on 2026-08-03. HR to set
    real dates; then update `recruitment/phd-announcement.tex` lines 164–165 and `m-phd`.
 
+**Reporting & agenda session (2026-08-10):**
+- Studied the RCF reporting regime from the **Standard Terms for Funding 2025** appended
+  to decision 374952 (`Project_documentation/Submitted_grant/decision-374952-v1-5.pdf`).
+  Reporting proper is §6, but most of the recurring work comes from §3.6.2 (payment
+  applications), §2.2 (open science), §4 (change/deviation notices), §7 (audit, records).
+- **Plan §8 `obligations:` added** to `plan/decode.yaml` — 19 entries, each citing its
+  clause. Timing is exactly one of `due:` (fixed date), `recur:` (`{month_days, from, to}`)
+  or `trigger:` (conditional, never dated). Fields: kind/owner/status/lead_days/evidence/
+  submit/milestone/note. Kept SEPARATE from `milestones:` so the Gantt and EVM stay clean.
+- **`tools/agenda.R` written** — merges phases, milestones, events and expanded obligation
+  instances into one chronological agenda → `project_management/generated/`:
+  `agenda-table.tex` (\input by the doc), `agenda.csv`, `decode.ics` (Outlook import,
+  alarms from each item's `lead_days`, stable UIDs so re-import updates not duplicates).
+  `--next N` prints the rolling window. 49 rows, 2026-08-05 → 2040-11-30.
+  Obligations cross-referencing a milestone are merged into that milestone's row.
+- **`validate.R` extended**: obligation required fields, controlled vocabularies
+  (kind/owner/status), exactly-one-timing rule, MM-DD and from/to sanity, lead_days,
+  milestone cross-refs — plus an **overdue check** (dated + still `pending`).
+- **Two documents built**: `descriptions/agenda.tex` → `agenda.pdf` (*when* — the generated
+  chronological table) and `descriptions/reporting.tex` → `reporting.pdf` (*how* — duties,
+  owners, checklists, open items). Deliberately no schedule table in `reporting.tex`; it
+  cross-references the agenda so the dates exist in exactly one place.
+- **Key dates derived**: 11 recurring payment applications 2027-01-20 → 2030-05-20
+  (20 Jan / 20 May / 20 Sep; hours worked are part of each), final payment application
+  2030-10-31 (end + 2 mo), **final report 2030-11-30** (end + 3 mo), last date to apply for
+  an extension 2030-06-30, records retained to ~2040-11-30.
+- **Auditor's report is NOT required**: mandatory only at RCF contribution ≥ €1,000,000;
+  DECODE's is €532,700. Advance payment likely unavailable (§3.6.1 excludes government
+  research institutes) — `ob-advance` marked `n-a`, to confirm.
+- **FLAG — funding confirmation (`ob-confirm`)**: the decision requires PI *and* site to
+  confirm it in the RCF online services within 8 weeks (**by 2026-08-05**) before funds may
+  be used. The repo has no record of it; the validator now reports it overdue. Note the
+  decision carries TWO 8-week duties — confirmation and the DMP — easily conflated. The
+  DMP is done; confirmation is not accounted for. **Verify with LUKE.**
+- `ob-dmp` set to `status: done, due: 2026-07-01`. Open item #5 (below) is unchanged: the
+  `m-dmp` milestone still reads 2026-11-30, and reconciling it needs a decision, because
+  the real submission date precedes the modelled project window (start 2026-09-01). The
+  agenda therefore still shows the DMP at 2026-11-30, from the milestone.
+- Housekeeping: `CLAUDE.md` layout/tools updated (`generated/`, `agenda.R`),
+  `descriptions/README.md` index updated, new `context/decode-reporting-obligations.md`.
+  All LaTeX in `descriptions/` and `recruitment/` re-rendered. Validator: 0 errors,
+  8 warnings (7 pre-existing dep-timing + the ob-confirm overdue flag).
+
 **PhD Recruitment (2026-07-01):**
 - DMP submitted, Phase 0 initiated. PhD announcement drafted at `recruitment/phd-announcement.tex` → `phd-announcement.pdf`.
 - Announcement emphasizes: thermodynamic Q-model framework (u(q) = u₀·e^(ΔG°/(RT·q))), sequential Bayesian calibration, microbial integration (Model A: E₀(q,M) = E₀(q)·f_M(M)), continental upscaling, policy impact (JRC/ESDAC, UNFCCC).

@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{decode}{HTML}{37474F}
+\definecolor{flag}{HTML}{B71C1C}
+\titleformat{\section}{\large\bfseries\color{decode}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.4em}
+\titleformat{\subsection}{\bfseries\color{decode}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.3em}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\pagestyle{empty}
+
+\newcommand{\kv}[2]{\textbf{#1:} #2}
+% A duty's header block: legal basis / owner / deadline.
+\newcommand{\duty}[3]{{\footnotesize\ttfamily #1} \quad
+  {\footnotesize\textbf{Owner:} #2} \quad {\footnotesize\textbf{Due:} #3}\par}
+\newlist{checklist}{itemize}{1}
+\setlist[checklist]{label=$\square$,leftmargin=1.6em,itemsep=0.15em}
+
+\begin{document}
+
+{\Large\bfseries\color{decode} DECODE --- Reporting Obligations}\\[0.2em]
+{\small What the Research Council of Finland requires, who does it, and how}\\[0.6em]
+{\footnotesize
+\kv{Funder}{Research Council of Finland (Academy Project 2026)} \quad
+\kv{Decision}{374952, 10 June 2026}\\
+\kv{PI}{Lorenzo Menichetti (LUKE)} \quad
+\kv{Period}{2026-09-01 -- 2030-08-31} \quad
+\kv{RCF contribution}{\texteuro532{,}700 of \texteuro761{,}000}\\
+\kv{Version}{Draft, \today}
+}
+
+\hrule
+
+\section{Scope and legal basis}
+Every duty in this document comes from one of two sources, both in
+\texttt{Project\_documentation/Submitted\_grant/}:
+
+\begin{itemize}
+  \item \textbf{Decision notification 374952} (10 June 2026) --- the grant
+    itself, its funding period, cost calculation and special conditions.
+  \item \textbf{Research Council of Finland's Standard Terms for Funding
+    2025}, appended to that notification. Cited below as ``T \S x''. Reporting
+    proper is \S6; the duties that generate most of the actual work sit
+    elsewhere (\S2.2 open science, \S3.6 payments, \S4 changes, \S7 audit).
+\end{itemize}
+
+This document says \emph{how}. For \emph{when}, see the companion
+\texttt{agenda.pdf}, generated from the same plan; every dated duty here has a
+corresponding entry there and in \texttt{generated/decode.ics}. The
+machine-readable source for both is the \texttt{obligations:} section of
+\texttt{plan/decode.yaml}.
+
+\section{Who does what}
+The split matters, because most of the recurring volume is not the PI's to
+file --- but the PI supplies its inputs, and the PI carries the duties that
+cannot be delegated.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}l p{58mm} p{58mm}@{}}
+\toprule
+& \textbf{PI (Lorenzo Menichetti)} & \textbf{Site of research (LUKE)}\\
+\midrule
+Reporting & Interim and final reports (T \S6) & Financial reporting (T \S6)\\
+Payments  & --- & Payment applications every four months (T \S3.6.2)\\
+Changes   & Change applications, deviation notices (T \S4) & ---\\
+Open science & Open access, DMP, data deposition (T \S2.2) & Provides storage and guidance\\
+Records   & Project documents, data, code & Accounting, work-time records\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two consequences worth keeping in view. First, the PI's obligation to submit
+the final report survives a change of employer or retirement (T \S6.3). Second,
+the RCF will not process any future funding application from the PI until final
+reports on completed projects, or progress reports on ongoing ones, are in
+(T \S6.3) --- so reporting discipline has direct consequences for the next
+grant.
+
+\section{Catalogue of duties}
+
+\subsection{Confirmation of the funding decision}
+\duty{Decision 374952}{PI + LUKE}{5 August 2026 (decision + 8 weeks)}
+The funding cannot be used until both the PI and the site of research have
+confirmed the decision in the RCF online services.
+{\color{flag}\textbf{This date has passed.}} It is expected to have been handled
+by LUKE research services shortly after the June decision, but the project has
+no record of it. Verify, then set \texttt{ob-confirm} in the plan to
+\texttt{status: done}.
+
+Note that the decision imposes \emph{two} duties inside the same eight-week
+window, and they are easy to conflate: confirmation of the decision (this one)
+and submission of the Data Management Plan (\S3.3). The DMP was submitted on
+1 July; confirmation is the one still unaccounted for.
+
+\subsection{Payment applications}
+\duty{T \S3.6.2}{LUKE}{20 Jan / 20 May / 20 Sep, every year}
+The single largest recurring duty. Research projects apply for payment in
+three four-month periods: January--April (due 20 May), May--August (due
+20 September) and September--December (due 20 January), or the next working
+day if that falls on a weekend.
+
+For DECODE this produces eleven routine applications, from 20 January 2027
+(covering September--December 2026) to 20 May 2030, followed by the final
+application (\S3.6 below). Each carries the total outturn since the start of
+the project and the outturn for the period, by type of expenditure, with the
+corresponding figures for the RCF's contribution at the fixed decision
+percentage. \textbf{Reporting on hours worked forms part of the application},
+derived from work-time monitoring and project accounting.
+
+The PI's practical contribution is therefore continuous rather than
+three-times-yearly: the timesheets for the PI, the doctoral researcher and
+Maisa Damlatzhan must be current and correct before each cut-off. LUKE's
+internal deadline precedes the RCF date --- confirm it and adjust
+\texttt{lead\_days} in the plan accordingly.
+
+\subsection{Data Management Plan}
+\duty{T \S2.2.2; call conditions}{PI}{Submitted 1 July 2026; reviewed annually}
+Due within eight weeks of the funding decision and a precondition for the first
+payment. \textbf{Discharged}: submitted 1 July 2026, ahead of the
+$\sim$5 August deadline, as a file attachment
+(\texttt{descriptions/dmp.pdf}, uploaded as \texttt{DECODE\_DMP\_374952.pdf}).
+
+The plan's milestone \texttt{m-dmp} still carries its \emph{planned} date of
+30 November 2026 and has not been marked achieved; the obligation record and
+the milestone therefore disagree. Reconciling them needs a decision, because
+the actual submission predates the project start date of 1 September 2026 and
+so falls outside the modelled project window.
+
+The DMP is a living document: reviewed each September against what the project
+is actually doing with its data, with changes recorded in the revision history.
+
+\subsection{Open access to publications}
+\duty{T \S2.2.1}{PI}{On each article acceptance}
+Peer-reviewed articles must be published or self-archived under a licence
+granting immediate free access, redistribution and reproduction. The RCF
+requires CC BY 4.0 as a rule, and also permits CC BY-SA 4.0, CC0 and CC BY-ND.
+No permission is needed to use any of these.
+
+Compliance is checked \emph{from the final report}: the publication data in it
+must carry persistent identifiers. In practice this means recording the DOI at
+the moment each of Publications 1--4 is accepted, rather than reconstructing
+the list in 2030. If an article ends up behind a paywall, the RCF may require
+that it be opened.
+
+\subsection{Open access to research data}
+\duty{T \S2.2.2}{PI}{As soon as possible after each publication}
+Data produced with RCF funding must be made freely available as soon as
+possible after the results are published, managed under FAIR principles. Where
+data cannot be opened --- which for DECODE concerns third-party datasets under
+their own terms rather than data the project generates --- the \emph{metadata}
+must still be deposited in a Finnish or international data finder. The
+operational detail is in \texttt{dmp.pdf} and
+\texttt{data-infrastructure.pdf}.
+
+\subsection{Agreement on rights to results and data}
+\duty{T \S5}{PI}{At project launch (31 December 2026)}
+Project partners must agree in writing on ownership and use of the project's
+research outputs, and, at launch, on the rights to the materials and data the
+project will use. Research funded by the RCF at institutions covered by the
+Finnish Act on the Right in Inventions made at Higher Education Institutions
+counts as commissioned research; LUKE follows the Act on the Right in Employee
+Inventions.
+
+\subsection{Final payment application and final report}
+\duty{T \S3.6.2, \S6.3}{LUKE / PI}{31 October 2030 / 30 November 2030}
+The final payment application is due no later than two months after the end of
+the funding period; the final report no later than three months after it. The
+final report is, as a rule, a \textbf{public document} --- anyone may request
+it under the Act on the Openness of Government Activities, including, subject
+to data protection, personal data in it such as the names of collaborators and
+project staff.
+
+\subsection{Retention of records}
+\duty{T \S7}{PI + LUKE}{Ten years from adoption of the final report}
+The RCF's right of inspection lasts ten years from adoption of the final
+report, and project documents and material necessary for control and audit must
+be kept at least that long --- indicatively to late 2040. This covers
+accounting, work-time records, agreements, and the project's data and code
+archives.
+
+\section{Conditional and on-request duties}
+These have no date. They are listed because each is triggered by something the
+project might do, and missing the trigger is the failure mode.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}l p{52mm} p{62mm}@{}}
+\toprule
+\textbf{Duty} & \textbf{Trigger} & \textbf{What it requires}\\
+\midrule
+Monitoring report (T \S6.1) & If the RCF asks during the project &
+  Method, deadline and contents specified separately by the RCF.\\
+\addlinespace
+Progress report (T \S6.2) & Applying for other RCF funding while DECODE runs &
+  One per ongoing project without a final report, appended to the new
+  application. Does not substitute the final report.\\
+\addlinespace
+Annual instalment deviation (T \S4.3) & Yearly spend departs $\sim$15\% from
+  the cost estimate & Notify \emph{without delay} in the online services under
+  My applications $>$ Decided $>$ Additional information.\\
+\addlinespace
+Deviation in use of funding (T \S4.2) & Significant departure from the cost
+  estimate or purpose & Cost types are indicative and non-binding; deviation is
+  allowed if the purpose holds. Contact the RCF for significant ones.\\
+\addlinespace
+Change application (T \S4.1) & Extension, change of PI or site, substantial
+  change to the research plan & One change type per application, one pending at
+  a time; cannot be applied for after the period ends. \textbf{An extension must
+  be applied for at least two months before the end} --- for DECODE, by
+  30 June 2030.\\
+\addlinespace
+Auditor's report (T \S6.4) & Only on request, or sample-based audit &
+  \textbf{Not otherwise required}: an audit is mandatory at an RCF contribution
+  of \texteuro1{,}000{,}000 or more, and DECODE's is \texteuro532{,}700. If
+  requested, due within three months of the end of the period and included in
+  the final payment application.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The annual rhythm}
+Stripped to what recurs, a DECODE year looks like this:
+
+\begin{description}[leftmargin=4.2em,style=sameline,font=\bfseries]
+  \item[January] 20th --- payment application for September--December.
+  \item[May] 20th --- payment application for January--April.
+  \item[September] 1st --- annual DMP review. 20th --- payment application for
+    May--August.
+  \item[Continuous] Work-time monitoring monthly; DOI and licence recorded at
+    each article acceptance; data deposited after each publication.
+\end{description}
+
+Everything else is a one-off, and lives in \texttt{agenda.pdf}.
+
+\section{Checklists}
+
+\subsection{Before each payment application}
+\begin{checklist}
+  \item Work-time records complete for the period, all project staff.
+  \item Project accounting closed for the period; outturn by expenditure type.
+  \item Cumulative outturn since project start reconciled.
+  \item Deviation from the annual instalment checked --- if $\sim$15\% or more,
+    notify separately (T \S4.3).
+  \item Submitted by LUKE by the RCF date, and by LUKE's earlier internal
+    cut-off.
+\end{checklist}
+
+\subsection{On acceptance of each publication}
+\begin{checklist}
+  \item Licence is CC BY 4.0 (or CC BY-SA 4.0 / CC0 / CC BY-ND).
+  \item Open access immediate --- published open or self-archived.
+  \item DOI recorded in the project publication list for the final report.
+  \item Underlying data and code deposited, or scheduled for deposition.
+  \item RCF funding and decision number 374952 acknowledged.
+\end{checklist}
+
+\subsection{Annual DMP review (each September)}
+\begin{checklist}
+  \item Datasets actually in use match those described.
+  \item Storage and access arrangements still accurate.
+  \item Licensing and third-party terms unchanged.
+  \item Revision history updated; \texttt{dmp.pdf} re-rendered.
+\end{checklist}
+
+\subsection{Final report}
+\begin{checklist}
+  \item Publication list complete, every entry with a persistent identifier.
+  \item Open-access status verifiable for each publication.
+  \item Data and code deposited; metadata registered for anything closed.
+  \item Deliverables D1--D5 and the doctoral thesis accounted for.
+  \item Content reviewed on the understanding that the report is public.
+  \item Submitted by 30 November 2030.
+\end{checklist}
+
+\section{Open items to confirm with LUKE}
+\begin{enumerate}
+  \item \textbf{Was the funding decision confirmed within the eight-week
+    window} (by 5 August 2026)? Nothing can be spent until it was. The DMP,
+    the other eight-week duty, is discharged; this one is not accounted for.
+  \item \textbf{How should \texttt{m-dmp} be reconciled} with the actual
+    submission on 1 July 2026, which precedes the modelled project window?
+  \item \textbf{LUKE's internal cut-off} before each RCF payment date --- the
+    plan currently assumes 21 days and should be corrected to the real figure.
+  \item \textbf{Advance payment}: T \S3.6.1 excludes government accounting
+    entities such as government research institutes, which LUKE is, so no
+    advance is expected. Confirm, and close \texttt{ob-advance}.
+  \item \textbf{Who at LUKE research services owns the payment applications},
+    and what they need from the project each period.
+  \item \textbf{Work-time monitoring mechanics} for the doctoral researcher,
+    to be settled before the hire starts rather than at the first cut-off.
+\end{enumerate}
+
+\end{document}

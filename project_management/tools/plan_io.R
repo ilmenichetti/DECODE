@@ -85,6 +85,75 @@ plan_events <- function(p) {
     stringsAsFactors = FALSE)))
 }
 
+# --- Obligations (definitions as written in the plan) ------------------------
+# One row per obligations[] entry. Timing is carried as-is; use
+# obligation_instances() to expand recurrences into dated occurrences.
+plan_obligations <- function(p) {
+  if (is.null(p$obligations)) return(NULL)
+  do.call(rbind, lapply(p$obligations, function(o) data.frame(
+    id         = o$id,
+    name       = o$name,
+    kind       = o$kind  %||% NA_character_,
+    owner      = o$owner %||% NA_character_,
+    source     = o$source %||% NA_character_,
+    due        = if (is.null(o$due)) as.Date(NA) else as_date(o$due),
+    recur_days = paste(o$recur$month_days %||% character(), collapse = ","),
+    recur_from = if (is.null(o$recur$from)) as.Date(NA) else as_date(o$recur$from),
+    recur_to   = if (is.null(o$recur$to))   as.Date(NA) else as_date(o$recur$to),
+    trigger    = o$trigger %||% NA_character_,
+    lead_days  = o$lead_days %||% 0,
+    status     = o$status %||% "pending",
+    evidence   = o$evidence %||% NA_character_,
+    submit     = o$submit   %||% NA_character_,
+    milestone  = o$milestone %||% NA_character_,
+    note       = o$note %||% NA_character_,
+    stringsAsFactors = FALSE)))
+}
+
+# Expand a `recur: {month_days, from, to}` block into concrete dates.
+expand_recur <- function(month_days, from, to) {
+  if (!length(month_days) || is.na(from) || is.na(to)) return(as.Date(character()))
+  yrs <- seq(as.integer(format(from, "%Y")), as.integer(format(to, "%Y")))
+  d <- as.Date(unlist(lapply(yrs, function(y) sprintf("%d-%s", y, month_days))),
+               format = "%Y-%m-%d")
+  d <- d[!is.na(d)]                       # e.g. 02-29 in a non-leap year
+  sort(d[d >= from & d <= to])
+}
+
+# --- Obligation instances (one row per dated occurrence) ---------------------
+# Purely conditional obligations (trigger, no date) produce no rows — they
+# belong in the reporting checklist, not in a dated agenda.
+obligation_instances <- function(p) {
+  ob <- plan_obligations(p)
+  empty <- data.frame(obligation_id = character(), name = character(),
+                      kind = character(), owner = character(),
+                      date = as.Date(character()), lead_date = as.Date(character()),
+                      seq = integer(), n_seq = integer(), status = character(),
+                      stringsAsFactors = FALSE)
+  if (is.null(ob)) return(empty)
+  rows <- list()
+  for (i in seq_len(nrow(ob))) {
+    o <- ob[i, ]
+    dates <- if (!is.na(o$due)) o$due
+             else expand_recur(strsplit(o$recur_days, ",")[[1]], o$recur_from, o$recur_to)
+    if (!length(dates)) next
+    rows[[length(rows) + 1]] <- data.frame(
+      obligation_id = o$id,
+      name          = o$name,
+      kind          = o$kind,
+      owner         = o$owner,
+      date          = dates,
+      lead_date     = dates - o$lead_days,
+      seq           = seq_along(dates),
+      n_seq         = length(dates),
+      status        = o$status,
+      stringsAsFactors = FALSE)
+  }
+  if (!length(rows)) return(empty)
+  r <- do.call(rbind, rows)
+  r[order(r$date, r$obligation_id), ]
+}
+
 # --- Risk register -----------------------------------------------------------
 plan_risks <- function(p) {
   do.call(rbind, lapply(p$risks, function(r) data.frame(
